@@ -67,7 +67,7 @@ def _requirement_findings(
         requirements = load_requirements(root)
     except LoadError as exc:
         return [_load_error_finding(exc)], None
-    findings = validate_reqs.validate_requirements(requirements)
+    findings = validate_reqs.validate_requirements(requirements, root=root)
     validate_reqs.write_quality_report(requirements, findings, root=root)
     return findings, requirements
 

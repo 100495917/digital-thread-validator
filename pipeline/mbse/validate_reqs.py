@@ -1,6 +1,6 @@
 """Requirements quality checks and quality report generation.
 
-Implements the Phase 3 requirement rules ``RQ-001`` through ``RQ-008`` from
+Implements the Phase 3 requirement rules ``RQ-001`` through ``RQ-009`` from
 PLAN.md. Every violation produces one :class:`~mbse.findings.Finding`; the
 returned list is deterministically sorted by ``(path, rule, message)``.
 """
@@ -16,10 +16,13 @@ from pathlib import Path
 from mbse.findings import Finding, sort_findings
 from mbse.loaders import Requirement
 
-RULE_COUNT = 8
+RULE_COUNT = 9
 
 ID_PATTERN = re.compile(r"^REQ-\d{3}$")
 SHALL_PATTERN = re.compile(r"\bshall\b", re.IGNORECASE)
+
+SPEC_REF_PATTERN = re.compile(r"SPEC-\d{3}")
+ADR_REF_PATTERN = re.compile(r"ADR-\d{3}")
 
 # Ambiguous or unverifiable wording banned by RQ-003.
 BANNED_TERMS: tuple[str, ...] = (
@@ -48,6 +51,26 @@ _NUMBER_UNIT_PATTERN = re.compile(
 )
 
 MAX_TEXT_LENGTH = 300
+
+
+def _catalog_ids(root: Path | None, filename: str, pattern: re.Pattern[str]) -> set[str] | None:
+    """Scrape catalog entry IDs from heading lines of ``docs/<filename>``.
+
+    Returns ``None`` when the file is unavailable or unreadable so callers can
+    skip the rule instead of crashing.
+    """
+    if root is None:
+        return None
+    try:
+        content = (Path(root) / "docs" / filename).read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        return None
+    ids: set[str] = set()
+    for line in content.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("#"):
+            ids.update(pattern.findall(stripped))
+    return ids
 
 
 def _finding(requirement: Requirement, rule: str, severity: str, message: str) -> Finding:
@@ -89,8 +112,10 @@ def _validate_requirement(
     requirement: Requirement,
     id_counts: Counter[str],
     by_id: dict[str, Requirement],
+    known_spec_ids: set[str] | None = None,
+    known_adr_ids: set[str] | None = None,
 ) -> list[Finding]:
-    """Run RQ-001..RQ-008 against one requirement."""
+    """Run RQ-001..RQ-009 against one requirement."""
     findings: list[Finding] = []
     text = _text(requirement)
     requirement_id = requirement.id or ""
@@ -208,6 +233,30 @@ def _validate_requirement(
             )
         )
 
+    # RQ-009: referenced specs and ADRs must resolve to known catalog entries.
+    if known_spec_ids is not None:
+        for ref in requirement.spec_refs:
+            if ref not in known_spec_ids:
+                findings.append(
+                    _finding(
+                        requirement,
+                        "RQ-009",
+                        "error",
+                        f"unknown spec_ref {ref!r}",
+                    )
+                )
+    if known_adr_ids is not None:
+        for ref in requirement.adr_refs:
+            if ref not in known_adr_ids:
+                findings.append(
+                    _finding(
+                        requirement,
+                        "RQ-009",
+                        "error",
+                        f"unknown adr_ref {ref!r}",
+                    )
+                )
+
     # RQ-008: approved requirements cannot defer verification.
     if (requirement.status or "").strip().lower() == "approved" and str(
         requirement.verification or ""
@@ -224,7 +273,9 @@ def _validate_requirement(
     return findings
 
 
-def validate_requirements(requirements: Iterable[Requirement]) -> list[Finding]:
+def validate_requirements(
+    requirements: Iterable[Requirement], root: Path | None = None
+) -> list[Finding]:
     """Validate requirements quality, returning deterministically sorted findings."""
     requirement_list = list(requirements)
     id_counts = Counter(requirement.id for requirement in requirement_list)
@@ -232,9 +283,20 @@ def validate_requirements(requirements: Iterable[Requirement]) -> list[Finding]:
     for requirement in requirement_list:
         by_id.setdefault(requirement.id, requirement)
 
+    known_spec_ids = _catalog_ids(root, "specs.md", SPEC_REF_PATTERN)
+    known_adr_ids = _catalog_ids(root, "decisions.md", ADR_REF_PATTERN)
+
     findings: list[Finding] = []
     for requirement in requirement_list:
-        findings.extend(_validate_requirement(requirement, id_counts, by_id))
+        findings.extend(
+            _validate_requirement(
+                requirement,
+                id_counts,
+                by_id,
+                known_spec_ids,
+                known_adr_ids,
+            )
+        )
     return sort_findings(findings)
 
 

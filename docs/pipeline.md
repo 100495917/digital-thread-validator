@@ -40,7 +40,11 @@ tags, and tests, then reports traceability findings (rules `TRC-001` through
 `TRC-006`) and prints traceability and verification coverage. `mbse trace rtm`
 writes the requirement traceability matrix to `build/reports/rtm.csv`,
 `build/reports/rtm.md`, and `build/reports/rtm.html`. The RTM includes the last
-recorded test result from `build/reports/req_results.json`.
+recorded test result from `build/reports/req_results.json`, plus the
+`spec_refs` (specification references from `docs/specs.md`) and `adr_refs`
+(architecture decisions from `docs/decisions.md`) cited by each requirement, and
+a cross-reference section mapping every spec reference and ADR back to the
+requirements that cite it.
 
 ### Generate
 

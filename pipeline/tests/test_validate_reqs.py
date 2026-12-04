@@ -1,4 +1,4 @@
-"""Unit tests for requirements quality validation (RQ-001 .. RQ-008)."""
+"""Unit tests for requirements quality validation (RQ-001 .. RQ-009)."""
 
 from __future__ import annotations
 
@@ -229,8 +229,8 @@ def test_quality_report_deducts_once_per_distinct_rule() -> None:
     report = quality_report([bad], findings)
     entry = report["requirements"][0]
     assert entry["failed_rules"] == ["RQ-002", "RQ-003"]
-    assert entry["score"] == 75.0
-    assert report["summary"]["score"] == 75.0
+    assert entry["score"] == 77.8
+    assert report["summary"]["score"] == 77.8
     assert report["summary"]["errors"] == 2
     assert report["summary"]["warnings"] == 0
 
@@ -253,9 +253,9 @@ def test_quality_report_scores_are_rounded_mean() -> None:
 
     assert entries["REQ-001"]["score"] == 100.0
     assert entries["REQ-002"]["score"] == 100.0
-    assert entries["REQ-003"]["score"] == 87.5
+    assert entries["REQ-003"]["score"] == 88.9
     assert entries["REQ-003"]["failed_rules"] == ["RQ-007"]
-    assert report["summary"]["score"] == 95.8
+    assert report["summary"]["score"] == 96.3
     assert report["summary"]["warnings"] == 1
 
 
@@ -287,13 +287,13 @@ def test_write_quality_report_creates_json_with_expected_shape(tmp_path: Path) -
     assert text == json.dumps(report, indent=2, sort_keys=True) + "\n"
     assert report["summary"] == {
         "requirements": 2,
-        "score": 87.5,
+        "score": 88.9,
         "errors": 2,
         "warnings": 0,
     }
     assert [entry["id"] for entry in report["requirements"]] == ["REQ-001", "REQ-002"]
     assert set(report["requirements"][1]) == {"id", "title", "score", "failed_rules"}
-    assert report["requirements"][1]["score"] == 75.0
+    assert report["requirements"][1]["score"] == 77.8
     assert report["requirements"][1]["failed_rules"] == ["RQ-002", "RQ-003"]
 
 
@@ -314,3 +314,56 @@ def test_validation_and_report_are_deterministic() -> None:
 
     assert report_a == report_b
     assert json.dumps(report_a, sort_keys=True) == json.dumps(report_b, sort_keys=True)
+
+
+def _write_catalogs(root: Path, spec_ids=("SPEC-001",), adr_ids=("ADR-008",)) -> None:
+    docs = root / "docs"
+    docs.mkdir(parents=True, exist_ok=True)
+    (docs / "specs.md").write_text(
+        "# Specification references\n\n"
+        + "\n".join(f"## {spec_id}: Example spec" for spec_id in spec_ids)
+        + "\n",
+        encoding="utf-8",
+    )
+    (docs / "decisions.md").write_text(
+        "# Architecture Decisions\n\n"
+        + "\n".join(f"## {adr_id}: Example decision" for adr_id in adr_ids)
+        + "\n",
+        encoding="utf-8",
+    )
+
+
+def test_rq_009_flags_unknown_spec_and_adr_refs(tmp_path: Path) -> None:
+    _write_catalogs(tmp_path)
+    requirement = make_req(
+        spec_refs=("SPEC-001", "SPEC-999"),
+        adr_refs=("ADR-008", "ADR-999"),
+    )
+
+    findings = validate_requirements([requirement], root=tmp_path)
+
+    assert rules(findings) == {"RQ-009"}
+    assert len(findings) == 2
+    messages = [finding.message for finding in findings]
+    assert "unknown spec_ref 'SPEC-999'" in messages
+    assert "unknown adr_ref 'ADR-999'" in messages
+    assert all(finding.severity == "error" for finding in findings)
+
+
+def test_rq_009_accepts_known_refs(tmp_path: Path) -> None:
+    _write_catalogs(tmp_path)
+    requirement = make_req(spec_refs=("SPEC-001",), adr_refs=("ADR-008",))
+
+    assert validate_requirements([requirement], root=tmp_path) == []
+
+
+def test_rq_009_skips_when_catalogs_missing(tmp_path: Path) -> None:
+    requirement = make_req(spec_refs=("SPEC-001",), adr_refs=("ADR-008",))
+
+    assert validate_requirements([requirement], root=tmp_path) == []
+
+
+def test_rq_009_skips_when_root_not_given() -> None:
+    requirement = make_req(spec_refs=("SPEC-001",), adr_refs=("ADR-008",))
+
+    assert validate_requirements([requirement]) == []

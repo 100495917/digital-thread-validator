@@ -20,6 +20,8 @@ def _write_requirement(
     status: str = "approved",
     verification: str = "test",
     requirement_type: str = "functional",
+    spec_refs: tuple[str, ...] = (),
+    adr_refs: tuple[str, ...] = (),
 ) -> None:
     lines = [
         f"id: {requirement_id}",
@@ -32,6 +34,12 @@ def _write_requirement(
         f"status: {status}",
         'rationale: "Keeps the demo traceable."',
     ]
+    if spec_refs:
+        lines.append("spec_refs:")
+        lines.extend(f"- {ref}" for ref in spec_refs)
+    if adr_refs:
+        lines.append("adr_refs:")
+        lines.extend(f"- {ref}" for ref in adr_refs)
     path = root / "requirements" / f"{requirement_id}.yaml"
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -131,7 +139,7 @@ def test_rtm_is_written_in_three_formats_and_is_deterministic(tmp_path: Path) ->
         assert path.is_file()
         assert "REQ-001" in path.read_text(encoding="utf-8")
     assert paths[0].read_text(encoding="utf-8").splitlines()[0] == (
-        "Req ID,Title,Priority,Model elements,Code,Tests,Last result,Status"
+        "Req ID,Title,Priority,Model elements,Code,Tests,Last result,Status,Spec refs,ADRs"
     )
 
     first_run = {path: path.read_bytes() for path in paths}
@@ -218,3 +226,35 @@ def test_security_requirement_with_test_has_no_trc_006(tmp_path: Path) -> None:
     )
 
     assert check_traceability(tmp_path) == []
+
+
+def test_rtm_writes_spec_refs_and_adr_columns(tmp_path: Path) -> None:
+    _make_project(tmp_path)
+    _write_requirement(
+        tmp_path,
+        "REQ-001",
+        spec_refs=("SPEC-001",),
+        adr_refs=("ADR-008",),
+    )
+
+    paths = write_rtm(tmp_path)
+
+    csv_text = (tmp_path / "build" / "reports" / "rtm.csv").read_text(encoding="utf-8")
+    rows = csv_text.splitlines()
+    assert rows[0] == (
+        "Req ID,Title,Priority,Model elements,Code,Tests,Last result,Status,Spec refs,ADRs"
+    )
+    assert rows[1].endswith(",SPEC-001,ADR-008")
+    assert rows[1].startswith("REQ-001,")
+
+    md_text = (tmp_path / "build" / "reports" / "rtm.md").read_text(encoding="utf-8")
+    assert "| Spec refs | ADRs |" in md_text
+    assert "SPEC-001" in md_text
+    assert "ADR-008" in md_text
+
+    html_text = (tmp_path / "build" / "reports" / "rtm.html").read_text(encoding="utf-8")
+    assert "Spec refs" in html_text
+    assert "SPEC-001" in html_text
+    assert "ADR-008" in html_text
+
+    assert paths == sorted(paths, key=str)

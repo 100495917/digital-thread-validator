@@ -7,8 +7,8 @@ from the requirement-tagged test results.
 
 | Metric | Value |
 | --- | --- |
-| Total | 332 |
-| Passed | 332 |
+| Total | 339 |
+| Passed | 339 |
 | Failed | 0 |
 | Skipped | 0 |
 
@@ -17,7 +17,7 @@ from the requirement-tagged test results.
 | Metric | Value |
 | --- | --- |
 | Requirements coverage (%) | 100.0 |
-| Line coverage (%) | 88.8 |
+| Line coverage (%) | 88.9 |
 
 ## Reports
 

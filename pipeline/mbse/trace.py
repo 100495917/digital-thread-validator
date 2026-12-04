@@ -27,6 +27,8 @@ RTM_HEADERS = (
     "Tests",
     "Last result",
     "Status",
+    "Spec refs",
+    "ADRs",
 )
 
 _REPORT_DIRECTORY = Path("build") / "reports"
@@ -308,6 +310,8 @@ def _rtm_rows(
             _list_cell(link.test_paths),
             _last_result(link.requirement.id, results),
             _status(link),
+            _list_cell(link.requirement.spec_refs),
+            _list_cell(link.requirement.adr_refs),
         )
         for link in links
     ]

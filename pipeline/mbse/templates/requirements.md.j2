@@ -1,7 +1,7 @@
 # Requirements
 
-| ID | Title | Type | Priority | Owner | Verification | Status | Text |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| ID | Title | Type | Priority | Owner | Verification | Status | Spec refs | ADRs | Text |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 {% for requirement in requirements %}
-| {{ requirement.id }} | {{ requirement.title }} | {{ requirement.type }} | {{ requirement.priority }} | {{ requirement.owner }} | {{ requirement.verification }} | {{ requirement.status }} | {{ requirement.text }} |
+| {{ requirement.id }} | {{ requirement.title }} | {{ requirement.type }} | {{ requirement.priority }} | {{ requirement.owner }} | {{ requirement.verification }} | {{ requirement.status }} | {{ requirement.spec_refs }} | {{ requirement.adr_refs }} | {{ requirement.text }} |
 {% endfor %}

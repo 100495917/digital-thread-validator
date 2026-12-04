@@ -55,6 +55,22 @@ def test_load_requirements_sorts_and_defaults_optional_fields(tmp_path: Path) ->
     assert second.rationale == "Because it matters."
     assert second.parent == "REQ-001"
     assert second.text == "The system shall do something for REQ-002."
+    assert first.spec_refs == ()
+    assert first.adr_refs == ()
+
+
+def test_load_requirements_loads_spec_and_adr_refs(tmp_path: Path) -> None:
+    _write_requirement(
+        tmp_path,
+        "REQ-003",
+        spec_refs=["SPEC-001"],
+        adr_refs=["ADR-008"],
+    )
+
+    requirements = load_requirements(tmp_path)
+
+    assert requirements[0].spec_refs == ("SPEC-001",)
+    assert requirements[0].adr_refs == ("ADR-008",)
 
 
 def test_load_requirements_missing_directory_returns_empty(tmp_path: Path) -> None:

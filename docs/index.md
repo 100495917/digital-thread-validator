@@ -18,7 +18,8 @@ these artifacts and writes reports under `build/`.
 - [Architecture](generated/architecture.md) — blocks, interfaces, and behaviors
   generated from the system model.
 - [RTM](generated/rtm.md) — requirement traceability matrix linking
-  requirements to model elements, code, and tests.
+  requirements to model elements, code, tests, specification references, and
+  ADRs, with a reverse cross-reference index.
 - [Test results](generated/tests.md) — test counts, failures, and requirement
   coverage from the latest JUnit and coverage reports.
 - [Security](generated/security.md) — security gate status and scanner findings.
@@ -29,6 +30,7 @@ these artifacts and writes reports under `build/`.
 - [Summary](generated/summary.md) — one-page pipeline status with links to every
   report.
 - [Decisions](decisions.md) — binding architecture and tooling decisions.
+- [Specification references](specs.md) — the spec catalog the requirements cite.
 - [Pipeline](pipeline.md) — pipeline stages, impact analysis, reporting,
   commands, and report locations.
 - [Digital thread](thread.md) — the versioned graph of requirements, model

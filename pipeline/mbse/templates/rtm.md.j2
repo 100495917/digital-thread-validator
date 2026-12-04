@@ -1,7 +1,25 @@
 # Requirements traceability matrix
 
-| Req ID | Title | Priority | Model elements | Code | Tests | Last result | Status |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| Req ID | Title | Priority | Model elements | Code | Tests | Last result | Status | Spec refs | ADRs |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 {% for row in rows %}
-| {{ row.req_id }} | {{ row.title }} | {{ row.priority }} | {{ row.model_elements }} | {{ row.code }} | {{ row.tests }} | {{ row.last_result }} | {{ row.status }} |
+| {{ row.req_id }} | {{ row.title }} | {{ row.priority }} | {{ row.model_elements }} | {{ row.code }} | {{ row.tests }} | {{ row.last_result }} | {{ row.status }} | {{ row.spec_refs }} | {{ row.adr_refs }} |
+{% endfor %}
+
+## Cross-references
+
+### Specification references
+
+| Spec ref | Requirements |
+| --- | --- |
+{% for ref, ids in cross_references.spec_refs.items() %}
+| {{ ref }} | {{ ids | join(", ") }} |
+{% endfor %}
+
+### Architecture decisions
+
+| ADR | Requirements |
+| --- | --- |
+{% for ref, ids in cross_references.adr_refs.items() %}
+| {{ ref }} | {{ ids | join(", ") }} |
 {% endfor %}

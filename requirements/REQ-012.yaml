@@ -7,3 +7,7 @@ owner: team-security
 verification: test
 status: approved
 rationale: "Leaking tokens through logs would let anyone with log access impersonate an authorized client."
+spec_refs:
+- SPEC-001
+adr_refs:
+- ADR-008

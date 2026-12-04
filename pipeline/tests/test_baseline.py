@@ -192,6 +192,8 @@ def test_baseline_round_trip_embeds_rtm_rows_and_thread_snapshot(project: Path) 
             "Tests": "tests/test_app.py",
             "Last result": "not-run",
             "Status": "complete",
+            "Spec refs": "",
+            "ADRs": "",
         }
     ]
     assert created["thread"] == load_thread(project)

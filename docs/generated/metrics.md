@@ -12,10 +12,10 @@ Current pipeline counts and DORA metrics.
 | Quality score | 100.0 |
 | Traceability coverage (%) | 100.0 |
 | Verification coverage (%) | 100.0 |
-| Total tests | 332 |
+| Total tests | 339 |
 | Failed tests | 0 |
 | Requirements coverage (%) | 100.0 |
-| Line coverage (%) | 88.8 |
+| Line coverage (%) | 88.9 |
 | Security findings | 23 |
 | Impact risk | medium |
 | Thread nodes | 146 |
@@ -27,7 +27,7 @@ Current pipeline counts and DORA metrics.
 | --- | --- |
 | Deployments (30 days) | 0 |
 | Deployment frequency (per week) | 0.0 |
-| Lead time median (hours) | 0.81 |
+| Lead time median (hours) | 359.2 |
 | Change failure rate | 0.0 |
 | Mean time to restore (hours) | 0.0 |
 
@@ -35,11 +35,11 @@ Current pipeline counts and DORA metrics.
 
 | Metric | Value |
 | --- | --- |
-| Tests | 332 |
-| Passed | 332 |
+| Tests | 339 |
+| Passed | 339 |
 | Failed | 0 |
 | Flaky tests | 0 |
-| Coverage (%) | 88.8 |
+| Coverage (%) | 88.9 |
 
 - [metrics.json](../reports/metrics.json)
 

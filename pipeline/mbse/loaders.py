@@ -38,6 +38,8 @@ class Requirement:
     parent: str | None
     path: str
     raw: dict[str, Any]
+    spec_refs: tuple[str, ...] = ()
+    adr_refs: tuple[str, ...] = ()
 
 
 @dataclass
@@ -119,6 +121,8 @@ def load_requirements(root: Path = Path(".")) -> list[Requirement]:
     for path in _yaml_files(root / "requirements"):
         raw = _read_yaml(path, root)
         parent_value = raw.get("parent")
+        spec_refs = _string_list(raw.get("spec_refs"))
+        adr_refs = _string_list(raw.get("adr_refs"))
         requirements.append(
             Requirement(
                 id=_as_str(raw.get("id")),
@@ -133,9 +137,22 @@ def load_requirements(root: Path = Path(".")) -> list[Requirement]:
                 parent=_as_str(parent_value) if parent_value is not None else None,
                 path=_display_path(path, root),
                 raw=raw,
+                spec_refs=spec_refs,
+                adr_refs=adr_refs,
             )
         )
     return sorted(requirements, key=lambda requirement: requirement.id)
+
+
+def _string_list(value: Any) -> tuple[str, ...]:
+    """Normalise a list-like YAML value to a tuple of strings."""
+    if value is None:
+        return ()
+    if isinstance(value, str):
+        return (value,)
+    if isinstance(value, list):
+        return tuple(_as_str(item) for item in value)
+    return ()
 
 
 def _satisfies(value: Any) -> tuple[str, ...]:

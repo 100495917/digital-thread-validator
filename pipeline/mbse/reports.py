@@ -96,7 +96,7 @@ def _validation_summary(root: Path) -> dict[str, Any]:
     """Recompute requirement quality metrics from the source artifacts."""
     try:
         requirements = load_requirements(root)
-        findings = validate_reqs.validate_requirements(requirements)
+        findings = validate_reqs.validate_requirements(requirements, root=root)
         report = validate_reqs.quality_report(requirements, findings)
     except (OSError, LoadError, ValueError, UnicodeDecodeError):
         return {"requirements": 0, "errors": 0, "warnings": 0, "quality_score": 0.0}

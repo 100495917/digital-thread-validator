@@ -117,6 +117,26 @@ def _rtm_status(
     return "complete" if complete else "incomplete"
 
 
+def _cross_references(root: Path) -> dict[str, dict[str, list[str]]]:
+    """Reverse mapping from catalog reference ID to sorted requirement IDs."""
+    requirements = load_requirements(root)
+    spec_refs: dict[str, list[str]] = {}
+    adr_refs: dict[str, list[str]] = {}
+    for requirement in requirements:
+        for ref in requirement.spec_refs:
+            spec_refs.setdefault(ref, [])
+            if requirement.id not in spec_refs[ref]:
+                spec_refs[ref].append(requirement.id)
+        for ref in requirement.adr_refs:
+            adr_refs.setdefault(ref, [])
+            if requirement.id not in adr_refs[ref]:
+                adr_refs[ref].append(requirement.id)
+    return {
+        "spec_refs": {ref: sorted(ids) for ref, ids in sorted(spec_refs.items())},
+        "adr_refs": {ref: sorted(ids) for ref, ids in sorted(adr_refs.items())},
+    }
+
+
 def _rtm_rows(root: Path) -> list[dict[str, str]]:
     requirements = load_requirements(root)
     satisfiers = _satisfying_elements(root)
@@ -146,6 +166,8 @@ def _rtm_rows(root: Path) -> list[dict[str, str]]:
                         test_paths=test_paths,
                     )
                 ),
+                "spec_refs": _cell(_list_cell(requirement.spec_refs)),
+                "adr_refs": _cell(_list_cell(requirement.adr_refs)),
             }
         )
     return rows
@@ -210,6 +232,8 @@ def generate_docs(root: Path = Path(".")) -> list[Path]:
             "verification": _cell(requirement.verification),
             "status": _cell(requirement.status),
             "text": _cell(requirement.text),
+            "spec_refs": _cell(_list_cell(requirement.spec_refs)),
+            "adr_refs": _cell(_list_cell(requirement.adr_refs)),
         }
         for requirement in requirements
     ]
@@ -246,7 +270,10 @@ def generate_docs(root: Path = Path(".")) -> list[Path]:
                 "mermaid": _mermaid_text(model),
             },
         ),
-        "rtm.md": _render_template("rtm.md.j2", {"rows": _rtm_rows(root)}),
+        "rtm.md": _render_template(
+            "rtm.md.j2",
+            {"rows": _rtm_rows(root), "cross_references": _cross_references(root)},
+        ),
     }
 
     paths = [_write_text(root / _DOCS_DIRECTORY / name, content) for name, content in docs.items()]

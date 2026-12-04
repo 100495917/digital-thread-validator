@@ -19,12 +19,12 @@
 
 | Metric | Value |
 | --- | --- |
-| Total tests | 332 |
-| Passed | 332 |
+| Total tests | 339 |
+| Passed | 339 |
 | Failed | 0 |
 | Skipped | 0 |
 | Requirements coverage (%) | 100.0 |
-| Line coverage (%) | 88.8 |
+| Line coverage (%) | 88.9 |
 
 ## Security and impact
 

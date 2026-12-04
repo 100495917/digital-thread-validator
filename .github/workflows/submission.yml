@@ -1,0 +1,91 @@
+name: Submission archive
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: submission-archive
+  cancel-in-progress: false
+
+jobs:
+  submission-archive:
+    name: Create submission archive
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check group name
+        env:
+          GROUP_NAME: ${{ vars.NOMBRE_GRUPO }}
+        run: |
+          if [ -z "${GROUP_NAME}" ]; then
+            echo "::error::NOMBRE_GRUPO is not set."
+            echo "ERROR: repository variable NOMBRE_GRUPO is empty."
+            echo "Define it in Settings → Secrets and variables → Actions → Variables."
+            exit 1
+          fi
+          echo "Group name: ${GROUP_NAME}"
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install project
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Validate requirements and model
+        run: mbse validate all
+
+      - name: Check traceability
+        run: mbse trace check
+
+      - name: Run tests
+        run: pytest
+
+      - name: Build submission archive
+        env:
+          GROUP_NAME: ${{ vars.NOMBRE_GRUPO }}
+        run: |
+          set -euo pipefail
+          ARTIFACT="${GROUP_NAME}.tgz"
+          tar -czf "$ARTIFACT" \
+            --exclude=./.git \
+            --exclude=./.venv \
+            --exclude=./site \
+            --exclude=./build \
+            --exclude=./dist \
+            --exclude=./.pytest_cache \
+            --exclude=./.ruff_cache \
+            --exclude=./.coverage \
+            --exclude=./.mkdocs_cache \
+            --exclude=./docs/reports \
+            --exclude='*/__pycache__' \
+            --exclude='*.egg-info' \
+            --exclude='*.pyc' \
+            -C . .
+          if [ ! -f "$ARTIFACT" ]; then
+            echo "::error::Archive $ARTIFACT was not created."
+            exit 1
+          fi
+          tar -tzf "$ARTIFACT" > /dev/null
+          tar -tzf "$ARTIFACT" | head
+
+      - name: Upload submission archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: submission-archive
+          path: ${{ vars.NOMBRE_GRUPO }}.tgz
+          retention-days: 90
+          if-no-files-found: error

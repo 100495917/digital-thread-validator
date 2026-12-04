@@ -163,13 +163,33 @@ mkdocs build --strict   # build the documentation site
 On a fresh checkout without `origin/main`, use `mbse impact --base HEAD~1
 --head HEAD` or a tag such as `v1.0.0`.
 
+## Evaluator quick start
+
+`make all` (alias: `make evaluator`) runs the one-command evaluator
+(`scripts/evaluator.sh`), which does a clean-checkout-from-scratch flow:
+
+1. **Setup** — creates `.venv` if missing and runs `pip install -e '.[dev]'`.
+2. **Validate + trace** — `mbse validate all` and `mbse trace check`.
+3. **Tests** — `python -m pytest`.
+4. **Documentation** — `mbse generate all`, `mbse metrics`, `mbse report`, then
+   `mkdocs build --strict`.
+5. **Deployment** — `docker build -f infra/Dockerfile -t digital-thread-validator:evaluator .`
+   and `docker compose -f infra/docker-compose.staging.yml up -d --no-build`
+   with `IMAGE_TAG=evaluator` (requires Docker; the script fails closed with a
+   clear error when Docker is unavailable).
+6. **Application startup** — waits for `GET http://127.0.0.1:8000/status`.
+7. **Smoke checks** — `python scripts/smoke_test.py --base-url http://127.0.0.1:8000 --token "${THERMOSTAT_API_TOKEN:-dev-token}"`.
+8. **Teardown** — `docker compose ... down` (runs automatically via an exit trap).
+
+Requires Docker for the deployment stage; the pipeline stages run without it.
+
 ## Command reference
 
 ### Validation and traceability
 
 | Command | Effect |
 |---|---|
-| `mbse validate [schema\|reqs\|model\|all]` | Validate schemas, requirement quality rules (`RQ-001`…`RQ-008`), the model, and model references. Prints `path: rule severity: message`; errors exit non-zero. Default: `all`. |
+| `mbse validate [schema\|reqs\|model\|all]` | Validate schemas, requirement quality rules (`RQ-001`…`RQ-009`, including spec/ADR reference resolution), the model, and model references. Prints `path: rule severity: message`; errors exit non-zero. Default: `all`. |
 | `mbse trace check` | Check traceability rules (`TRC-001`…`TRC-006`) and print traceability and verification coverage. Errors exit non-zero. |
 | `mbse trace rtm` | Write the requirements traceability matrix to `build/reports/rtm.csv`, `rtm.md`, and `rtm.html`. |
 | `mbse reqcov [--threshold FLOAT] [--results PATH]` | Compute approved-requirement coverage from `req_results.json`; writes `build/reports/reqcov.json`. Default threshold: 90%. Below it the command exits non-zero. |
@@ -218,7 +238,7 @@ On a fresh checkout without `origin/main`, use `mbse impact --base HEAD~1
 |---|---|
 | `make validate` | `mbse validate all` |
 | `make trace` | `mbse trace check` |
-| `make test` | `python -m pytest` |
+| `make test` | `.venv/bin/python -m pytest` |
 | `make test-selective` | pytest with the IDs from `python -m mbse.select_tests` |
 | `make reqcov` | `mbse reqcov` |
 | `make security` | `mbse security` |
@@ -226,10 +246,13 @@ On a fresh checkout without `origin/main`, use `mbse impact --base HEAD~1
 | `make impact` | `mbse impact --base $(BASE) --head $(HEAD)` (defaults `origin/main` and `HEAD`) |
 | `make report` | `mbse report` |
 | `make gen` | `mbse generate all` |
-| `make site` | `make gen`, `make report`, then `mkdocs build --strict` |
-| `make install` | `python -m pip install -e '.[dev]'` |
+| `make site` | `make gen`, `make metrics`, `make report`, then `mkdocs build --strict` |
+| `make install` | `.venv/bin/python -m pip install -e '.[dev]'` (creates `.venv` if needed) |
 | `make clean` | Remove build, site, coverage, caches, and egg metadata |
-| `make all` | `validate`, `trace`, `test`, `thread`, `impact`, `report` |
+| `make all` (alias: `make evaluator`) | Run `scripts/evaluator.sh`: setup → validate/trace → tests → docs+strict site → deploy → startup → smoke → teardown |
+| `make smoke` | `python scripts/smoke_test.py --base-url http://127.0.0.1:8000 --token "${THERMOSTAT_API_TOKEN:-dev-token}"` |
+| `make deploy` | `docker build` + `docker compose up -d --no-build` + wait for `GET /status` |
+| `make teardown` | `docker compose -f infra/docker-compose.staging.yml down` |
 
 ### Scripts
 
@@ -451,6 +474,7 @@ failing the run.
 | `.github/workflows/release.yml` | `v*` tag or manual version | Runs the gates, freezes the baseline, generates the changelog, and creates the GitHub Release with assets |
 | `.github/workflows/deploy-staging.yml` | Push to `main` or manual dispatch | Builds/scans/pushes the image, deploys staging with Compose, runs smoke and REQ-013 checks, records the `Deployment` node, and gates production behind approval |
 | `.github/workflows/rollback.yml` | Manual dispatch with an image tag and environment | Redeploys a previously built image and reruns health and smoke checks |
+| `.github/workflows/submission.yml` | Manual dispatch | Re-runs validation, traceability, and tests, then builds the `<NOMBRE_GRUPO>.tgz` submission archive (group name from the `NOMBRE_GRUPO` repository variable; the job fails closed when it is unset) and uploads it as the `submission-archive` artifact |
 
 Required status checks on `main` should include `lint-validate`,
 `trace-check`, `test`, and `security`. The report job downloads the test,
@@ -482,7 +506,9 @@ vulnerable dependency with an explicit `SKIP` when `pip-audit` is offline).
 - [docs/devsecops.md](docs/devsecops.md) — security policy, fallbacks, and
   branch protection.
 - [docs/decisions.md](docs/decisions.md) — binding architecture and tooling
-  decisions.
+  decisions (ADR-001…ADR-014).
+- [docs/specs.md](docs/specs.md) — specification reference catalog cited by the
+  requirements (`spec_refs`).
 - [docs/demo.md](docs/demo.md) — the reproducible change-impact demo and GitHub
   reproduction steps.
 

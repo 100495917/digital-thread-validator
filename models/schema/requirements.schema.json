@@ -75,6 +75,20 @@
     "parent": {
       "type": "string",
       "pattern": "^REQ-\\d{3}$"
+    },
+    "spec_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^SPEC-\\d{3}$"
+      }
+    },
+    "adr_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^ADR-\\d{3}$"
+      }
     }
   }
 }

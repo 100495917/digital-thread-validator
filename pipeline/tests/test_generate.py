@@ -25,19 +25,27 @@ def _write_requirement(
     *,
     req_type: str = "functional",
     status: str = "approved",
+    spec_refs: tuple[str, ...] = (),
+    adr_refs: tuple[str, ...] = (),
 ) -> None:
-    content = (
-        f"id: {requirement_id}\n"
-        f'title: "{title}"\n'
-        f'text: "{title} shall be satisfied."\n'
-        f"type: {req_type}\n"
-        "priority: high\n"
-        "owner: team-demo\n"
-        "verification: test\n"
-        f"status: {status}\n"
-        'rationale: "Demonstrates the generated artifacts."\n'
-    )
-    _write(root / "requirements" / f"{requirement_id}.yaml", content)
+    lines = [
+        f"id: {requirement_id}",
+        f'title: "{title}"',
+        f'text: "{title} shall be satisfied."',
+        f"type: {req_type}",
+        "priority: high",
+        "owner: team-demo",
+        "verification: test",
+        f"status: {status}",
+        'rationale: "Demonstrates the generated artifacts."',
+    ]
+    if spec_refs:
+        lines.append("spec_refs:")
+        lines.extend(f"- {ref}" for ref in spec_refs)
+    if adr_refs:
+        lines.append("adr_refs:")
+        lines.extend(f"- {ref}" for ref in adr_refs)
+    _write(root / "requirements" / f"{requirement_id}.yaml", "\n".join(lines) + "\n")
 
 
 def _write_api(root: Path, *, broken: bool = False) -> None:
@@ -73,9 +81,29 @@ def _write_api(root: Path, *, broken: bool = False) -> None:
 
 
 def _write_project(root: Path) -> None:
-    _write_requirement(root, "REQ-001", "Temperature setpoint tracking")
-    _write_requirement(root, "REQ-002", "Authenticated setpoint updates", req_type="security")
-    _write_requirement(root, "REQ-003", "Legacy display", status="deprecated")
+    _write_requirement(
+        root,
+        "REQ-001",
+        "Temperature setpoint tracking",
+        spec_refs=("SPEC-001",),
+        adr_refs=("ADR-008",),
+    )
+    _write_requirement(
+        root,
+        "REQ-002",
+        "Authenticated setpoint updates",
+        req_type="security",
+        spec_refs=("SPEC-001",),
+        adr_refs=("ADR-008",),
+    )
+    _write_requirement(
+        root,
+        "REQ-003",
+        "Legacy display",
+        status="deprecated",
+        spec_refs=("SPEC-001",),
+        adr_refs=("ADR-008",),
+    )
     _write_api(root)
 
     model = (
@@ -154,7 +182,12 @@ def test_generate_docs_contains_requirements_and_is_byte_identical(tmp_path: Pat
     assert "REQ-001" in requirements
     assert "REQ-002" in requirements
     assert "Temperature setpoint tracking" in requirements
-    assert "| ID | Title | Type | Priority | Owner | Verification | Status | Text |" in requirements
+    assert (
+        "| ID | Title | Type | Priority | Owner | Verification | Status | Spec refs | ADRs | Text |"
+        in requirements
+    )
+    assert "SPEC-001" in requirements
+    assert "ADR-008" in requirements
 
     assert "DemoSystem" in architecture
     assert "1.0.0" in architecture
@@ -163,12 +196,28 @@ def test_generate_docs_contains_requirements_and_is_byte_identical(tmp_path: Pat
     assert "flowchart LR" in architecture
     assert "| ID | Kind | Name | Satisfies | Allocated to |" in architecture
 
-    header = "| Req ID | Title | Priority | Model elements | Code | Tests | Last result | Status |"
+    header = "| Req ID | Title | Priority | Model elements | Code | Tests | Last result | Status | Spec refs | ADRs |"
     assert header in rtm
+    assert "SPEC-001" in rtm
+    assert "ADR-008" in rtm
     assert "REQ-001" in rtm
     assert "pass" in rtm
     assert "REQ-002" in rtm
     assert "not-run" in rtm
+
+
+def test_generate_docs_rtm_cross_references_render_reverse_mapping(tmp_path: Path) -> None:
+    _write_project(tmp_path)
+
+    paths = generate.generate_docs(tmp_path)
+
+    rtm = next(path for path in paths if path.name == "rtm.md").read_text(encoding="utf-8")
+
+    assert "## Cross-references" in rtm
+    assert "| Spec ref | Requirements |" in rtm
+    assert "| ADR | Requirements |" in rtm
+    assert "| SPEC-001 | REQ-001, REQ-002, REQ-003 |" in rtm
+    assert "| ADR-008 | REQ-001, REQ-002, REQ-003 |" in rtm
 
 
 def test_generate_diagrams_without_graphviz_writes_plantuml_and_dot(

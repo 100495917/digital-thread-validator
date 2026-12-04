@@ -7,3 +7,7 @@ owner: team-safety
 verification: test
 status: approved
 rationale: "Without fresh measurements the controller cannot bound the temperature, so it must fail safe."
+spec_refs:
+- SPEC-001
+adr_refs:
+- ADR-008
