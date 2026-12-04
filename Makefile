@@ -41,7 +41,11 @@ gen:
 metrics:
 	$(MBSE) metrics
 
-site: gen metrics report
+site: gen
+	$(MAKE) metrics
+	$(MAKE) impact
+	$(MAKE) thread
+	$(MAKE) report
 	$(MKDOCS) build --strict
 
 install:

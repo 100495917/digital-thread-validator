@@ -571,12 +571,15 @@ make thread          # mbse thread update
 make impact          # mbse impact --base $(BASE) --head $(HEAD)
 make report          # mbse report
 make gen             # mbse generate all
-make site            # make gen, make report, then mkdocs build --strict
+make site            # generate, metrics, impact, thread, report, then strict MkDocs build
 ```
 
 The site is built from this `docs/` tree; its navigation includes the generated
 requirements, architecture, RTM, tests, security, impact, metrics, summary, and
-digital-thread pages. `make gen` writes the first three, `make report` writes the
-next five and copies `build/reports/` to `docs/reports/`, and `make thread`
-writes `docs/thread.md` and `docs/thread.html`. `make site` runs generation and
-reporting before `mkdocs build --strict`, so all navigation targets exist.
+digital-thread pages. `make gen` writes the first three; `make impact` produces
+the impact and RTM-diff reports; and `make thread` produces the thread-diff
+report as well as `docs/thread.md` and `docs/thread.html`. `make report` writes
+the next five generated pages and copies `build/reports/` to `docs/reports/`.
+`make site` runs these steps in order before `mkdocs build --strict`, so all
+navigation targets exist. If `origin/main` is unavailable, pass another base,
+for example `make site BASE=HEAD~1`.

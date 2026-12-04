@@ -5,7 +5,7 @@
 #   1. setup: ensure .venv exists and install the project with dev extras
 #   2. validate + trace: mbse validate all and mbse trace check
 #   3. tests: pytest
-#   4. documentation: mbse generate all, mbse metrics, mbse report, mkdocs build --strict
+#   4. documentation: generate, metrics, impact, thread, report, strict MkDocs build
 #   5. deployment: docker build of infra/Dockerfile and docker compose up -d --no-build
 #   6. application startup: wait for GET /status
 #   7. smoke checks: scripts/smoke_test.py against the deployed service
@@ -96,6 +96,8 @@ pass "Tests"
 section "Documentation"
 "$MBSE" generate all
 "$MBSE" metrics
+"$MBSE" impact --base "${BASE:-origin/main}" --head "${HEAD:-HEAD}"
+"$MBSE" thread update
 "$MBSE" report
 "$MKDOCS" build --strict
 pass "Documentation"

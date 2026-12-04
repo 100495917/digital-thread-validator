@@ -154,14 +154,14 @@ pytest                  # run all tests and write JUnit, coverage, req results
 mbse trace rtm          # write build/reports/rtm.{csv,md,html}
 mbse reqcov             # gate approved-requirement coverage at 90%
 mbse security           # run scanners and the security gate
-mbse thread update      # update the digital thread and staleness report
 mbse impact --base origin/main --head HEAD
+mbse thread update      # update the digital thread and staleness report
 mbse report             # aggregate summary and generated site pages
 mkdocs build --strict   # build the documentation site
 ```
 
-On a fresh checkout without `origin/main`, use `mbse impact --base HEAD~1
---head HEAD` or a tag such as `v1.0.0`.
+On a checkout without `origin/main`, pass an available comparison ref, for
+example `BASE=HEAD~1 make site` or `BASE=HEAD~1 make all`.
 
 ## Evaluator quick start
 
@@ -171,8 +171,8 @@ On a fresh checkout without `origin/main`, use `mbse impact --base HEAD~1
 1. **Setup** — creates `.venv` if missing and runs `pip install -e '.[dev]'`.
 2. **Validate + trace** — `mbse validate all` and `mbse trace check`.
 3. **Tests** — `python -m pytest`.
-4. **Documentation** — `mbse generate all`, `mbse metrics`, `mbse report`, then
-   `mkdocs build --strict`.
+4. **Documentation** — `mbse generate all`, `mbse metrics`, impact analysis,
+   thread update, report generation, then `mkdocs build --strict`.
 5. **Deployment** — `docker build -f infra/Dockerfile -t digital-thread-validator:evaluator .`
    and `docker compose -f infra/docker-compose.staging.yml up -d --no-build`
    with `IMAGE_TAG=evaluator` (requires Docker; the script fails closed with a
@@ -246,7 +246,7 @@ Requires Docker for the deployment stage; the pipeline stages run without it.
 | `make impact` | `mbse impact --base $(BASE) --head $(HEAD)` (defaults `origin/main` and `HEAD`) |
 | `make report` | `mbse report` |
 | `make gen` | `mbse generate all` |
-| `make site` | `make gen`, `make metrics`, `make report`, then `mkdocs build --strict` |
+| `make site` | `make gen`, `make metrics`, `make impact`, `make thread`, `make report`, then `mkdocs build --strict` |
 | `make install` | `.venv/bin/python -m pip install -e '.[dev]'` (creates `.venv` if needed) |
 | `make clean` | Remove build, site, coverage, caches, and egg metadata |
 | `make all` (alias: `make evaluator`) | Run `scripts/evaluator.sh`: setup → validate/trace → tests → docs+strict site → deploy → startup → smoke → teardown |
