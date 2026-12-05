@@ -333,7 +333,7 @@ def write_interactive(graph: ThreadGraph, root: str | Path = Path(".")) -> list[
             "Interactive graph of requirements, model elements, code, tests, and reports.",
             "",
             (
-                '<iframe src="thread.html" title="Digital thread graph" '
+                '<iframe src="../thread.html" title="Digital thread graph" '
                 'width="100%" height="720" style="border:1px solid #ddd;"></iframe>'
             ),
             "",

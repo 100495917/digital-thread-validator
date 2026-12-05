@@ -2,7 +2,7 @@
 
 Interactive graph of requirements, model elements, code, tests, and reports.
 
-<iframe src="thread.html" title="Digital thread graph" width="100%" height="720" style="border:1px solid #ddd;"></iframe>
+<iframe src="../thread.html" title="Digital thread graph" width="100%" height="720" style="border:1px solid #ddd;"></iframe>
 
 ## Summary
 
