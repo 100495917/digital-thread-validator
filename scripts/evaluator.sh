@@ -24,7 +24,7 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO_ROOT"
 
-export THERMOSTAT_API_TOKEN="${THERMOSTAT_API_TOKEN:-dev-token}"
+export THERMOSTAT_API_TOKEN=${THERMOSTAT_API_TOKEN:-dev-token}
 PYTHON="${PYTHON:-.venv/bin/python}"
 MBSE="${MBSE:-.venv/bin/mbse}"
 MKDOCS="${MKDOCS:-.venv/bin/mkdocs}"
