@@ -7,7 +7,6 @@ from pathlib import Path
 
 import pytest
 from click.testing import CliRunner
-
 from mbse import pipeline_reqs
 from mbse.cli import cli
 
@@ -156,9 +155,7 @@ def test_adr_listing_requirement_that_does_not_cite_it(project: Path) -> None:
 
     findings = pipeline_reqs.validate_pipeline_requirements(project)
 
-    assert any(
-        f.rule == "PRQ-005" and "RF-01 does not cite ADR-002" in f.message for f in findings
-    )
+    assert any(f.rule == "PRQ-005" and "RF-01 does not cite ADR-002" in f.message for f in findings)
 
 
 def test_adr_listing_unknown_requirement(project: Path) -> None:

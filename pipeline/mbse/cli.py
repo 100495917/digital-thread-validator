@@ -10,13 +10,13 @@ from pathlib import Path
 import click
 
 from . import impact as impact_module
+from . import pipeline_reqs, validate_model, validate_reqs, validate_schema
 from . import reports as reports_module
 from . import thread as thread_module
 from . import thread_diff as thread_diff_module
 from . import thread_query as thread_query_module
 from . import thread_visual as thread_visual_module
 from . import trace as trace_module
-from . import pipeline_reqs, validate_model, validate_reqs, validate_schema
 from .baseline import diff_baselines, write_baseline, write_baseline_diff
 from .changelog import write_changelog
 from .commits import check_commits
