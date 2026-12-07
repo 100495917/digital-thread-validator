@@ -18,6 +18,4 @@ adr_refs:
 evidence:
   - scripts/evaluator.sh
   - Makefile
-compliance: not_demonstrated
-change: >-
-  Ejecutar make all con Docker funcionando y guardar la salida como evidencia.
+compliance: met
