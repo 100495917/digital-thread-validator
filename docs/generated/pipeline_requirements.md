@@ -9,10 +9,10 @@ Requirements of the MBSE DevOps pipeline itself, generated from
 
 | Compliance | Requirements |
 | --- | --- |
-| Met | 27 |
+| Met | 28 |
 | Partial | 0 |
 | Not met | 0 |
-| Not demonstrated | 2 |
+| Not demonstrated | 1 |
 | **Total** | 29 |
 
 ## Requirements
@@ -45,7 +45,7 @@ Requirements of the MBSE DevOps pipeline itself, generated from
 | RF-24 | Si una prueba de humo falla, entonces el pipeline deberá marcar el despliegue como fallido. | CFG | D: Con una prueba de humo fallida, el job de despliegue termina con error. | ADR-019 | Met |  |
 | RF-25 | Cuando el pipeline identifique un artefacto afectado, el pipeline deberá asignar al artefacto afectado una de estas acciones: volver a probar, revisar o informar. | IMP | T: Al cambiar REQ-003, sus pruebas quedan marcadas para volver a probar. | ADR-017 | Met |  |
 | RNF-01 | El pipeline deberá generar los mismos artefactos versionados, byte a byte, cuando se ejecute dos veces con las mismas entradas. | TRV | T: Dos ejecuciones seguidas de la generación, del hilo digital y de la línea base producen ficheros idénticos. | ADR-002, ADR-003 | Met |  |
-| RNF-02 | El pipeline deberá completar el ciclo completo del sistema en una máquina nueva mediante un único comando. | TRV | D: En una máquina nueva, make all termina sin errores y la API supera las pruebas de humo. | ADR-008, ADR-019 | Not demonstrated | Ejecutar make all con Docker funcionando y guardar la salida como evidencia. |
+| RNF-02 | El pipeline deberá completar el ciclo completo del sistema en una máquina nueva mediante un único comando. | TRV | D: En una máquina nueva, make all termina sin errores y la API supera las pruebas de humo. | ADR-008, ADR-019 | Met |  |
 | RNF-03 | Si una comprobación no puede ejecutarse, entonces el pipeline deberá informar de esa comprobación como no ejecutada. | TRV | T: Sin un escáner instalado, el informe lo marca como unavailable y no como passed. | ADR-004, ADR-010 | Met |  |
 | RNF-04 | Una vez instaladas las dependencias, el pipeline deberá ejecutar las funciones locales sin conexión de red. | TRV | D: Sin red, esas funciones terminan con éxito sobre el repositorio local. | ADR-001, ADR-004, ADR-012 | Met |  |
 
