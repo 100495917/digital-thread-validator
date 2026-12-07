@@ -17,7 +17,8 @@ adr_refs:
   - ADR-020
 evidence:
   - .github/workflows/deploy-staging.yml
-compliance: not_met
+  - .github/workflows/ci.yml
+compliance: not_demonstrated
 change: >-
-  El workflow Deploy Staging despliega en cada push a main sin esperar al CI. Lanzarlo solo cuando
-  el CI termine en verde (ADR-020).
+  Implementado (ADR-020): Deploy Staging se lanza al terminar el CI en main y solo despliega si ha
+  terminado en verde. Falta demostrarlo con un commit con el CI en verde y otro con el CI en rojo.

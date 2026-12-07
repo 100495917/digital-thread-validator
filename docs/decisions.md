@@ -335,7 +335,7 @@ Related requirements: RF-20, RF-21, RF-24, RNF-02.
 
 ### ADR-020: Deploy to staging only after a green CI run
 
-Status: proposed.
+Status: accepted.
 
 Context: there are two paths to staging. The deploy job inside the CI workflow
 waits for tests and security, but the Deploy Staging workflow runs on every push
@@ -343,9 +343,9 @@ to `main` without waiting for anything, so a change with a blocking security
 risk can still reach staging (contradicting RF-17).
 
 Decision: only validated commits are deployed. The Deploy Staging workflow is
-triggered when the CI workflow completes successfully on `main` (or removed,
-keeping only the CI deploy job). Manual dispatch stays available to repeat a
-deployment.
+triggered when the CI workflow completes successfully on `main` and deploys the
+commit that CI validated; the duplicate deploy and production jobs inside the CI
+workflow are removed. Manual dispatch stays available to repeat a deployment.
 
 Consequences: nothing reaches staging without passing every check. Deployment
 waits for the full CI run, and if CI does not run (because of path filters) no

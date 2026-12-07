@@ -9,9 +9,9 @@ Requirements of the MBSE DevOps pipeline itself, generated from
 
 | Compliance | Requirements |
 | --- | --- |
-| Met | 22 |
+| Met | 23 |
 | Partial | 3 |
-| Not met | 1 |
+| Not met | 0 |
 | Not demonstrated | 3 |
 | **Total** | 29 |
 
@@ -30,7 +30,7 @@ Requirements of the MBSE DevOps pipeline itself, generated from
 | RF-09 | Si menos del 90 % de los requisitos aprobados tiene al menos una prueba superada, entonces el pipeline deberá marcar la ejecución como fallida. | VER | T: Con 12 de 13 requisitos cubiertos (92 %) la comprobación pasa; con 11 de 13 (85 %) falla. | ADR-016 | Met |  |
 | RF-10 | Cuando se proponga un cambio, el pipeline deberá identificar los artefactos afectados por el cambio propuesto. | IMP | T: Al cambiar REQ-003, el informe incluye su bloque, su código y sus pruebas. | ADR-001, ADR-017 | Met |  |
 | RF-11 | Cuando se analice un cambio propuesto, el pipeline deberá asignar al cambio propuesto un nivel de riesgo alto, medio o bajo. | IMP | T: Un cambio que afecta a un requisito de seguridad obtiene riesgo alto; un cambio de un fichero sin requisitos críticos, bajo. | ADR-017 | Met |  |
-| RF-12 | Cuando cambie una propuesta de cambio, el pipeline deberá publicar el análisis de impacto en esa propuesta de cambio. | IMP | D: Al abrir un pull request aparece un comentario con el análisis de impacto. | ADR-017 | Not demonstrated | Abrir un pull request de prueba y guardar una captura del comentario de impacto. |
+| RF-12 | Cuando cambie una propuesta de cambio, el pipeline deberá publicar el análisis de impacto en esa propuesta de cambio. | IMP | D: Al abrir un pull request aparece un comentario con el análisis de impacto. | ADR-017 | Met |  |
 | RF-13 | Cuando se incorpore un commit a la rama principal, el pipeline deberá guardar una instantánea del hilo digital asociada a ese commit. | HD | D: Tras un push a main existe una instantánea identificada por ese commit. | ADR-001, ADR-013, ADR-014 | Met |  |
 | RF-14 | A petición del usuario, el pipeline deberá mostrar los artefactos ascendentes y descendentes de un artefacto en el hilo digital. | HD | T: La consulta descendente de REQ-003 devuelve su bloque, su código y sus pruebas. | ADR-001 | Met |  |
 | RF-15 | Cuando se incorpore un commit a la rama principal, el pipeline deberá publicar la documentación del sistema regenerada a partir de los artefactos fuente. | DOC | D: Tras un push a main la web refleja ese commit; la construcción falla si hay enlaces rotos. | ADR-007, ADR-009 | Met |  |
@@ -38,7 +38,7 @@ Requirements of the MBSE DevOps pipeline itself, generated from
 | RF-17 | Si el análisis de seguridad detecta un riesgo bloqueante, entonces el pipeline deberá marcar la ejecución como fallida. | SEG | T: Con un secreto en el repositorio la comprobación termina con error; sin riesgos bloqueantes, termina bien. | ADR-018 | Met |  |
 | RF-18 | Cuando se cree una etiqueta de versión, el pipeline deberá congelar una línea base de los artefactos bajo control de configuración. | CFG | T: Congelar dos veces sin cambios produce ficheros idénticos; cambiar un requisito cambia su huella. | ADR-002 | Met |  |
 | RF-19 | A petición del usuario, el pipeline deberá informar de las diferencias entre dos líneas base. | CFG | T: Entre las versiones v1.0.0 y v1.1.0 de la demo, el informe muestra REQ-003 como modificado. | ADR-002 | Met |  |
-| RF-20 | Cuando se incorpore un commit validado a la rama principal, el pipeline deberá desplegar el sistema en el entorno de staging. | CFG | D: Un commit cuyo CI falla no se despliega; un commit con el CI en verde sí. | ADR-013, ADR-019, ADR-020 | Not met | El workflow Deploy Staging despliega en cada push a main sin esperar al CI. Lanzarlo solo cuando el CI termine en verde (ADR-020). |
+| RF-20 | Cuando se incorpore un commit validado a la rama principal, el pipeline deberá desplegar el sistema en el entorno de staging. | CFG | D: Un commit cuyo CI falla no se despliega; un commit con el CI en verde sí. | ADR-013, ADR-019, ADR-020 | Not demonstrated | Implementado (ADR-020): Deploy Staging se lanza al terminar el CI en main y solo despliega si ha terminado en verde. Falta demostrarlo con un commit con el CI en verde y otro con el CI en rojo. |
 | RF-21 | Cuando se despliegue el sistema en staging, el pipeline deberá ejecutar las pruebas de humo sobre el despliegue. | CFG | D: Tras cada despliegue en staging se ejecutan las pruebas de humo y su resultado queda en el registro del workflow. | ADR-019 | Met |  |
 | RF-22 | Si la ejecución del pipeline sobre una propuesta de cambio falla, entonces el pipeline deberá impedir la incorporación de esa propuesta de cambio a la rama principal. | CFG | D: Un pull request con el CI en rojo no se puede fusionar. | ADR-021 | Not demonstrated | Activar en GitHub la protección de la rama main exigiendo CI y Security, y demostrarlo con un pull request en rojo. |
 | RF-23 | Cuando el pipeline detecte el incumplimiento de una regla de redacción, el pipeline deberá indicar el requisito afectado y la regla incumplida. | VAL | T: Un requisito con un término ambiguo produce un aviso que cita su fichero y la regla RQ-003. | ADR-005 | Met |  |

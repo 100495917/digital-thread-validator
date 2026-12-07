@@ -16,6 +16,4 @@ adr_refs:
   - ADR-017
 evidence:
   - .github/workflows/pr-impact.yml
-compliance: not_demonstrated
-change: >-
-  Abrir un pull request de prueba y guardar una captura del comentario de impacto.
+compliance: met
