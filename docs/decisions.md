@@ -372,7 +372,7 @@ Related requirements: RF-22.
 
 ### ADR-022: Pipeline triggers cover every configuration item
 
-Status: proposed.
+Status: accepted.
 
 Context: CI and Security only run when certain folders change. A change in
 `scripts/`, `pyproject.toml`, `conftest.py`, or the `Makefile` does not run the
@@ -382,6 +382,10 @@ Actions.
 
 Decision: run CI and Security on any change to an artifact under configuration
 control. Only changes limited to hand-written documentation stay excluded.
+The CI path filters (push and pull request) now include `scripts/**`,
+`pyproject.toml`, `conftest.py`, and `Makefile`, and the Security path filter on
+pushes to `main` includes `tests/**`, `scripts/**`, `pyproject.toml`, and
+`conftest.py`. Pull requests already ran Security on every change.
 
 Consequences: no change that affects behaviour goes untested or unscanned, at
 the cost of more runs and more GitHub Actions minutes.

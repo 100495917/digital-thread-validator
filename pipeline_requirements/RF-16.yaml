@@ -20,7 +20,4 @@ adr_refs:
 evidence:
   - pipeline/tests/test_security.py
   - .github/workflows/security.yml
-compliance: partial
-change: >-
-  En push a main el análisis no se lanza si solo cambian scripts/, tests/, pyproject.toml o
-  conftest.py. Ampliar los filtros de ruta (ADR-022).
+compliance: met
