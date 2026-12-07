@@ -13,6 +13,7 @@ nav:
   - Impact of last change: generated/impact.md
   - Metrics: generated/metrics.md
   - Summary: generated/summary.md
+  - Pipeline requirements: generated/pipeline_requirements.md
   - Decisions: decisions.md
   - Specs: specs.md
   - Reports:

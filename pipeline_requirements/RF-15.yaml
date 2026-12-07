@@ -1,0 +1,21 @@
+id: RF-15
+title: "Publicación de la documentación"
+text: >-
+  Cuando se incorpore un commit a la rama principal, el pipeline deberá publicar la documentación
+  del sistema regenerada a partir de los artefactos fuente.
+description: >-
+  Incluye requisitos, arquitectura y diagramas, trazabilidad, pruebas, seguridad, impacto,
+  métricas y decisiones de arquitectura.
+module: DOC
+type: functional
+verification:
+  method: D
+  criterion: >-
+    Tras un push a main la web refleja ese commit; la construcción falla si hay enlaces rotos.
+adr_refs:
+  - ADR-007
+  - ADR-009
+evidence:
+  - .github/workflows/pages.yml
+  - pipeline/tests/test_generate.py
+compliance: met

@@ -15,6 +15,7 @@ from typing import Any
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
+from . import pipeline_reqs
 from .loaders import load_code_tags, load_model, load_requirements, load_test_tags
 
 _TEMPLATE_DIRECTORY = Path(__file__).resolve().parent / "templates"
@@ -610,4 +611,6 @@ def generate_all(root: Path = Path(".")) -> list[Path]:
     paths.append(generate_openapi(root))
     paths.extend(generate_test_stubs(root))
     paths.append(generate_sbom(root))
+    if pipeline_reqs.has_pipeline_requirements(root):
+        paths.append(pipeline_reqs.write_report(root))
     return sorted(set(paths), key=lambda path: str(path))

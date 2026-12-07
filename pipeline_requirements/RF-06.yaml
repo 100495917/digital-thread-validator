@@ -1,0 +1,23 @@
+id: RF-06
+title: "Matriz de trazabilidad"
+text: >-
+  Al final de cada ejecución, independientemente del resultado de la ejecución, el pipeline deberá
+  generar la matriz de trazabilidad de requisitos.
+description: >-
+  Una fila por requisito con su elemento de modelo, su código, sus pruebas y el último resultado
+  de esas pruebas.
+module: TRZ
+type: functional
+verification:
+  method: T
+  criterion: >-
+    Tras una ejecución fallida también existe la matriz, con una fila por requisito.
+adr_refs:
+  - ADR-015
+evidence:
+  - pipeline/tests/test_trace.py
+  - .github/workflows/pages.yml
+compliance: partial
+change: >-
+  La matriz se genera al publicar la web y las versiones, pero no en el CI. Añadir «mbse trace
+  rtm» al job de informe del CI, que se ejecuta siempre.

@@ -16,7 +16,7 @@ from . import thread_diff as thread_diff_module
 from . import thread_query as thread_query_module
 from . import thread_visual as thread_visual_module
 from . import trace as trace_module
-from . import validate_model, validate_reqs, validate_schema
+from . import pipeline_reqs, validate_model, validate_reqs, validate_schema
 from .baseline import diff_baselines, write_baseline, write_baseline_diff
 from .changelog import write_changelog
 from .commits import check_commits
@@ -105,10 +105,10 @@ def cli() -> None:
     "mode",
     required=False,
     default="all",
-    type=click.Choice(["schema", "reqs", "model", "all"], case_sensitive=False),
+    type=click.Choice(["schema", "reqs", "model", "pipeline", "all"], case_sensitive=False),
 )
 def validate(mode: str) -> None:
-    """Validate requirements, the system model, or their JSON schemas."""
+    """Validate requirements, the system model, their JSON schemas, or pipeline requirements."""
     root = Path(".")
     requirement_count, model_count = _artifact_counts(root)
 
@@ -123,11 +123,17 @@ def validate(mode: str) -> None:
         findings.extend(_model_findings(root))
     elif mode == "all" and requirements is not None:
         findings.extend(_model_findings(root, {item.id for item in requirements}))
+    if mode in {"pipeline", "all"}:
+        findings.extend(pipeline_reqs.validate_pipeline_requirements(root))
 
     errors, warnings = _emit_findings(findings)
+    pipeline_part = ""
+    if mode in {"pipeline", "all"} and pipeline_reqs.has_pipeline_requirements(root):
+        pipeline_count = len(sorted((root / pipeline_reqs.REQUIREMENTS_DIR).glob("*.yaml")))
+        pipeline_part = f"{pipeline_count} pipeline requirement file(s), "
     click.echo(
         f"validated {requirement_count} requirement file(s), "
-        f"{model_count} model file(s), {errors} error(s), {warnings} warning(s)"
+        f"{model_count} model file(s), {pipeline_part}{errors} error(s), {warnings} warning(s)"
     )
 
     if errors:
@@ -372,6 +378,7 @@ _GENERATE_TARGETS = {
     "openapi": lambda root: generate_openapi(root=root),
     "test-stubs": lambda root: generate_test_stubs(root=root),
     "sbom": lambda root: generate_sbom(root=root),
+    "pipeline-reqs": lambda root: [pipeline_reqs.write_report(root)],
     "all": lambda root: generate_all(root=root),
 }
 
@@ -389,12 +396,12 @@ def _as_paths(result: object) -> list[Path]:
     required=False,
     default="all",
     type=click.Choice(
-        ["diagrams", "docs", "openapi", "test-stubs", "sbom", "all"],
+        ["diagrams", "docs", "openapi", "test-stubs", "sbom", "pipeline-reqs", "all"],
         case_sensitive=False,
     ),
 )
 def generate(target: str) -> None:
-    """Generate diagrams, docs, OpenAPI, test stubs, and the SBOM."""
+    """Generate diagrams, docs, OpenAPI, test stubs, the SBOM, and the pipeline requirements."""
     root = Path(".")
     function = _GENERATE_TARGETS[target]
     try:

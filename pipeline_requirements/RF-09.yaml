@@ -1,0 +1,18 @@
+id: RF-09
+title: "Cobertura mínima de requisitos"
+text: >-
+  Si menos del 90 % de los requisitos aprobados tiene al menos una prueba superada, entonces el
+  pipeline deberá marcar la ejecución como fallida.
+description: >-
+  Cuenta requisitos verificados, no líneas de código.
+module: VER
+type: functional
+verification:
+  method: T
+  criterion: >-
+    Con 12 de 13 requisitos cubiertos (92 %) la comprobación pasa; con 11 de 13 (85 %) falla.
+adr_refs:
+  - ADR-016
+evidence:
+  - pipeline/tests/test_reqcov.py
+compliance: met

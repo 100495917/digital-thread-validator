@@ -1,0 +1,22 @@
+id: RF-22
+title: "Protección de la rama principal"
+text: >-
+  Si la ejecución del pipeline sobre una propuesta de cambio falla, entonces el pipeline deberá
+  impedir la incorporación de esa propuesta de cambio a la rama principal.
+description: >-
+  Requiere que la rama principal exija los checks de CI y Security antes de fusionar.
+module: CFG
+type: functional
+verification:
+  method: D
+  criterion: >-
+    Un pull request con el CI en rojo no se puede fusionar.
+adr_refs:
+  - ADR-021
+evidence:
+  - .github/workflows/ci.yml
+  - .github/workflows/security.yml
+compliance: not_demonstrated
+change: >-
+  Activar en GitHub la protección de la rama main exigiendo CI y Security, y demostrarlo con un
+  pull request en rojo.

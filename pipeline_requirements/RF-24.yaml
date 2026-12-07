@@ -1,0 +1,18 @@
+id: RF-24
+title: "Despliegue fallido por prueba de humo"
+text: >-
+  Si una prueba de humo falla, entonces el pipeline deberá marcar el despliegue como fallido.
+description: >-
+  Un despliegue fallido deja la ejecución del workflow en rojo.
+module: CFG
+type: functional
+verification:
+  method: D
+  criterion: >-
+    Con una prueba de humo fallida, el job de despliegue termina con error.
+adr_refs:
+  - ADR-019
+evidence:
+  - pipeline/tests/test_smoke.py
+  - .github/workflows/deploy-staging.yml
+compliance: met

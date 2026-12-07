@@ -1,0 +1,23 @@
+id: RF-20
+title: "Despliegue en staging de commits validados"
+text: >-
+  Cuando se incorpore un commit validado a la rama principal, el pipeline deberá desplegar el
+  sistema en el entorno de staging.
+description: >-
+  Commit validado: commit cuya ejecución del pipeline ha superado todas las comprobaciones.
+module: CFG
+type: functional
+verification:
+  method: D
+  criterion: >-
+    Un commit cuyo CI falla no se despliega; un commit con el CI en verde sí.
+adr_refs:
+  - ADR-013
+  - ADR-019
+  - ADR-020
+evidence:
+  - .github/workflows/deploy-staging.yml
+compliance: not_met
+change: >-
+  El workflow Deploy Staging despliega en cada push a main sin esperar al CI. Lanzarlo solo cuando
+  el CI termine en verde (ADR-020).

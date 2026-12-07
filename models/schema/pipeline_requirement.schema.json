@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pipeline_requirement.schema.json",
+  "title": "Pipeline requirement",
+  "description": "A requirement of the MBSE DevOps pipeline itself (one file per requirement in pipeline_requirements/).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "text",
+    "description",
+    "module",
+    "type",
+    "verification",
+    "adr_refs",
+    "evidence",
+    "compliance"
+  ],
+  "properties": {
+    "id": {"type": "string", "pattern": "^(RF|RNF)-\\d{2}$"},
+    "title": {"type": "string", "minLength": 1},
+    "text": {"type": "string", "minLength": 1},
+    "description": {"type": "string", "minLength": 1},
+    "module": {"enum": ["VAL", "TRZ", "VER", "IMP", "HD", "DOC", "SEG", "CFG", "TRV"]},
+    "type": {"enum": ["functional", "non_functional"]},
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "criterion"],
+      "properties": {
+        "method": {"enum": ["I", "A", "D", "T"]},
+        "criterion": {"type": "string", "minLength": 1}
+      }
+    },
+    "adr_refs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^ADR-\\d{3}$"}
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "compliance": {"enum": ["met", "partial", "not_met", "not_demonstrated"]},
+    "change": {"type": "string", "minLength": 1}
+  },
+  "if": {
+    "properties": {"compliance": {"const": "met"}}
+  },
+  "then": {
+    "not": {"required": ["change"]}
+  },
+  "else": {
+    "required": ["change"]
+  }
+}

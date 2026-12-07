@@ -1,0 +1,19 @@
+id: RF-14
+title: "Consulta de dependencias en el hilo digital"
+text: >-
+  A petición del usuario, el pipeline deberá mostrar los artefactos ascendentes y descendentes de
+  un artefacto en el hilo digital.
+description: >-
+  Ascendentes: artefactos de los que depende. Descendentes: artefactos que dependen de él.
+module: HD
+type: functional
+verification:
+  method: T
+  criterion: >-
+    La consulta descendente de REQ-003 devuelve su bloque, su código y sus pruebas.
+adr_refs:
+  - ADR-001
+evidence:
+  - pipeline/tests/test_thread_query.py
+  - pipeline/tests/test_thread_visual.py
+compliance: met

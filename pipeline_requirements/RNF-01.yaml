@@ -1,0 +1,23 @@
+id: RNF-01
+title: "Artefactos deterministas"
+text: >-
+  El pipeline deberá generar los mismos artefactos versionados, byte a byte, cuando se ejecute dos
+  veces con las mismas entradas.
+description: >-
+  Artefactos versionados: documentación generada, hilo digital y líneas base. Se excluyen los
+  informes de cada ejecución con duraciones.
+module: TRV
+type: non_functional
+verification:
+  method: T
+  criterion: >-
+    Dos ejecuciones seguidas de la generación, del hilo digital y de la línea base producen
+    ficheros idénticos.
+adr_refs:
+  - ADR-002
+  - ADR-003
+evidence:
+  - pipeline/tests/test_generate.py
+  - pipeline/tests/test_thread.py
+  - pipeline/tests/test_baseline.py
+compliance: met

@@ -1,0 +1,19 @@
+id: RF-08
+title: "Resultado de las pruebas por requisito"
+text: >-
+  En cada ejecución de las pruebas, el pipeline deberá registrar el resultado de cada prueba junto
+  al requisito que verifica.
+description: >-
+  Permite saber, para cada requisito, qué pruebas lo verifican y si han pasado.
+module: VER
+type: functional
+verification:
+  method: T
+  criterion: >-
+    Tras ejecutar las pruebas, el registro de REQ-003 lista sus pruebas con resultado y duración.
+adr_refs:
+  - ADR-015
+evidence:
+  - conftest.py
+  - pipeline/tests/test_reqcov.py
+compliance: met

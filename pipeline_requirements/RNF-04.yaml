@@ -1,0 +1,21 @@
+id: RNF-04
+title: "Funcionamiento sin red"
+text: >-
+  Una vez instaladas las dependencias, el pipeline deberá ejecutar las funciones locales sin
+  conexión de red.
+description: >-
+  Funciones locales: las de los módulos de validación, trazabilidad, verificación, hilo digital e
+  impacto.
+module: TRV
+type: non_functional
+verification:
+  method: D
+  criterion: >-
+    Sin red, esas funciones terminan con éxito sobre el repositorio local.
+adr_refs:
+  - ADR-001
+  - ADR-004
+  - ADR-012
+evidence:
+  - scripts/demo.sh
+compliance: met

@@ -1,0 +1,19 @@
+id: RF-25
+title: "Acción por artefacto afectado"
+text: >-
+  Cuando el pipeline identifique un artefacto afectado, el pipeline deberá asignar al artefacto
+  afectado una de estas acciones: volver a probar, revisar o informar.
+description: >-
+  Las pruebas marcadas para volver a probar se pueden ejecutar solas con make test-selective.
+module: IMP
+type: functional
+verification:
+  method: T
+  criterion: >-
+    Al cambiar REQ-003, sus pruebas quedan marcadas para volver a probar.
+adr_refs:
+  - ADR-017
+evidence:
+  - pipeline/tests/test_impact.py
+  - pipeline/tests/test_select_tests.py
+compliance: met

@@ -1,0 +1,22 @@
+id: RF-21
+title: "Pruebas de humo tras el despliegue"
+text: >-
+  Cuando se despliegue el sistema en staging, el pipeline deberá ejecutar las pruebas de humo
+  sobre el despliegue.
+description: >-
+  Comprueban que la API responde, que rechaza peticiones sin autenticar y entradas fuera de rango,
+  y que el percentil 95 de la latencia es menor de 100 ms.
+module: CFG
+type: functional
+verification:
+  method: D
+  criterion: >-
+    Tras cada despliegue en staging se ejecutan las pruebas de humo y su resultado queda en el
+    registro del workflow.
+adr_refs:
+  - ADR-019
+evidence:
+  - scripts/smoke_test.py
+  - pipeline/tests/test_smoke.py
+  - .github/workflows/deploy-staging.yml
+compliance: met

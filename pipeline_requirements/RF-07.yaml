@@ -1,0 +1,23 @@
+id: RF-07
+title: "Ejecución de las pruebas automatizadas"
+text: >-
+  Cuando cambie un artefacto bajo control de configuración, el pipeline deberá ejecutar todas las
+  pruebas automatizadas.
+description: >-
+  Artefacto bajo control de configuración: requisito, modelo, código, prueba o configuración del
+  pipeline versionado en el repositorio.
+module: VER
+type: functional
+verification:
+  method: D
+  criterion: >-
+    Un push que modifica cualquier artefacto bajo control de configuración lanza las pruebas en
+    GitHub Actions.
+adr_refs:
+  - ADR-022
+evidence:
+  - .github/workflows/ci.yml
+compliance: partial
+change: >-
+  El CI no se lanza si solo cambian scripts/, pyproject.toml, conftest.py o el Makefile. Ampliar
+  los filtros de ruta (ADR-022).

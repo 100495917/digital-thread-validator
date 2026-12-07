@@ -1,0 +1,20 @@
+id: RF-11
+title: "Nivel de riesgo de un cambio"
+text: >-
+  Cuando se analice un cambio propuesto, el pipeline deberá asignar al cambio propuesto un nivel
+  de riesgo alto, medio o bajo.
+description: >-
+  Alto: afecta a un requisito safety o security, o a más de 8 pruebas. Medio: más de 3 ficheros o
+  más de 10 artefactos afectados. Bajo: el resto.
+module: IMP
+type: functional
+verification:
+  method: T
+  criterion: >-
+    Un cambio que afecta a un requisito de seguridad obtiene riesgo alto; un cambio de un fichero
+    sin requisitos críticos, bajo.
+adr_refs:
+  - ADR-017
+evidence:
+  - pipeline/tests/test_impact.py
+compliance: met

@@ -1,0 +1,22 @@
+id: RF-13
+title: "Instantánea del hilo digital"
+text: >-
+  Cuando se incorpore un commit a la rama principal, el pipeline deberá guardar una instantánea
+  del hilo digital asociada a ese commit.
+description: >-
+  El hilo digital relaciona requisitos, elementos del modelo, código, pruebas, resultados,
+  versiones y despliegues.
+module: HD
+type: functional
+verification:
+  method: D
+  criterion: >-
+    Tras un push a main existe una instantánea identificada por ese commit.
+adr_refs:
+  - ADR-001
+  - ADR-013
+  - ADR-014
+evidence:
+  - pipeline/tests/test_thread.py
+  - .github/workflows/thread.yml
+compliance: met
