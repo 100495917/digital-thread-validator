@@ -12,5 +12,3 @@ rationale: >-
 parent: REQ-010
 spec_refs:
   - SPEC-001
-adr_refs:
-  - ADR-008

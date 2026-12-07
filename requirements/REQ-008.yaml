@@ -9,5 +9,3 @@ status: approved
 rationale: "Restricting setpoints to the supported band keeps the controller operating within validated limits."
 spec_refs:
   - SPEC-001
-adr_refs:
-  - ADR-008

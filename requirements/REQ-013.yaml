@@ -10,5 +10,3 @@ rationale: "Polling clients need a responsive status endpoint so monitoring data
 parent: REQ-009
 spec_refs:
   - SPEC-001
-adr_refs:
-  - ADR-008

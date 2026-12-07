@@ -10,5 +10,3 @@ rationale: "Turning the heater on below the lower hysteresis bound keeps the roo
 parent: REQ-001
 spec_refs:
   - SPEC-001
-adr_refs:
-  - ADR-008

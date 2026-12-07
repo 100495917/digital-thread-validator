@@ -9,5 +9,3 @@ status: approved
 rationale: "Room comfort depends on keeping the measured temperature close to the requested setpoint."
 spec_refs:
   - SPEC-001
-adr_refs:
-  - ADR-008

@@ -9,5 +9,3 @@ status: approved
 rationale: "Regular sampling gives the controller a bounded-staleness view of the room temperature."
 spec_refs:
   - SPEC-001
-adr_refs:
-  - ADR-008

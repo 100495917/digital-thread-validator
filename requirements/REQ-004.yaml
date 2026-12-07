@@ -10,5 +10,3 @@ rationale: "Turning the heater off above the upper hysteresis bound prevents ove
 parent: REQ-001
 spec_refs:
   - SPEC-001
-adr_refs:
-  - ADR-008

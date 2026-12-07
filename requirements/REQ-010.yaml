@@ -9,5 +9,3 @@ status: approved
 rationale: "A dedicated update endpoint gives clients a single, documented way to change the target temperature."
 spec_refs:
   - SPEC-001
-adr_refs:
-  - ADR-008

@@ -9,5 +9,3 @@ status: approved
 rationale: "Users expect the effect of a new setpoint to be visible almost immediately in the reported state."
 spec_refs:
   - SPEC-001
-adr_refs:
-  - ADR-008
