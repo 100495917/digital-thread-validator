@@ -17,11 +17,11 @@ nav:
   - Decisions: decisions.md
   - Specs: specs.md
   - Reports:
-    - Summary: reports/summary.md
-    - RTM: reports/rtm.md
-    - Impact: reports/impact.md
-    - RTM diff: reports/rtm_diff.md
-    - Thread diff: reports/thread_diff.md
+      - Summary: reports/summary.md
+      - RTM: reports/rtm.md
+      - Impact: reports/impact.md
+      - RTM diff: reports/rtm_diff.md
+      - Thread diff: reports/thread_diff.md
   - Pipeline: pipeline.md
   - Digital thread: thread.md
   - Demo: demo.md

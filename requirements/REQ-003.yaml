@@ -9,6 +9,6 @@ status: approved
 rationale: "Turning the heater on below the lower hysteresis bound keeps the room from drifting cold."
 parent: REQ-001
 spec_refs:
-- SPEC-001
+  - SPEC-001
 adr_refs:
-- ADR-008
+  - ADR-008

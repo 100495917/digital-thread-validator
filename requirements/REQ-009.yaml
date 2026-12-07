@@ -8,6 +8,6 @@ verification: test
 status: approved
 rationale: "A read-only status endpoint lets clients observe temperature, setpoint, heating and fail-safe state."
 spec_refs:
-- SPEC-001
+  - SPEC-001
 adr_refs:
-- ADR-008
+  - ADR-008
