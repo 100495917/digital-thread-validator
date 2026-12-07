@@ -338,9 +338,10 @@ flowchart TD
     S --> R
     TH --> R
     I --> R
-    R --> DS[deploy-staging<br/>push to main only]
-    DS --> PRD[production<br/>manual approval]
 ```
+
+Deployment is not part of this workflow: when CI finishes green on `main`, it
+triggers the separate `deploy-staging.yml` workflow (RF-20, ADR-020).
 
 | Job | Checks |
 |---|---|
@@ -370,7 +371,7 @@ Related workflows:
 | `pr-impact.yml` | Pull requests | Post or update one sticky impact comment and upload impact artifacts |
 | `thread.yml` | Pushes to `main`, manual dispatch | Persist thread history to the orphan `digital-thread` branch |
 | `release.yml` | `v*` tags, manual dispatch | Full release pipeline, baseline, changelog, GitHub Release |
-| `deploy-staging.yml` | Pushes to `main`, manual dispatch | Build, scan, and deploy the staging stack; rollback is separate |
+| `deploy-staging.yml` | CI completed green on `main`, manual dispatch | Build, scan, and deploy the staging stack of the validated commit; rollback is separate |
 | `rollback.yml` | Manual dispatch | Redeploy a previous image tag and re-run smoke tests |
 
 ## Staging deployment and rollback
@@ -380,8 +381,10 @@ API, and `infra/docker-compose.staging.yml` runs it with a health check against
 `GET /status` on port 8000. Prometheus and Grafana are optional `monitoring`
 profile services and are not part of the deploy gate.
 
-`.github/workflows/deploy-staging.yml` runs on pushes to `main` and manual
-dispatch with the `staging` environment:
+`.github/workflows/deploy-staging.yml` runs with the `staging` environment when
+the CI workflow completes on `main`, and only if that run succeeded (RF-20,
+ADR-020); it deploys the exact commit that CI validated
+(`workflow_run.head_sha`). It can also be started by manual dispatch:
 
 1. Build the image from `infra/Dockerfile` and push it to GHCR tagged with the
    commit SHA.

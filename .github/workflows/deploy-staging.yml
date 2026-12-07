@@ -1,9 +1,11 @@
 name: Deploy Staging
 
 on:
-  push:
-    branches:
-      - main
+  # RF-20 / ADR-020: deploy only commits whose CI run on main finished green.
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -17,7 +19,14 @@ concurrency:
 jobs:
   deploy-staging:
     name: Deploy to staging
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
+    env:
+      # With workflow_run, github.sha is the latest commit on main, not the one
+      # CI validated; head_sha is the commit that passed CI.
+      COMMIT_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
 
     environment:
       name: staging
@@ -27,6 +36,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          ref: ${{ env.COMMIT_SHA }}
           fetch-depth: 0
 
       - name: Set up Python 3.11
@@ -54,26 +64,26 @@ jobs:
           context: .
           file: infra/Dockerfile
           push: true
-          tags: ghcr.io/${{ github.repository }}:${{ github.sha }}
+          tags: ghcr.io/${{ github.repository }}:${{ env.COMMIT_SHA }}
 
       - name: Scan image with Trivy
         uses: aquasecurity/trivy-action@master
         with:
           scan-type: image
-          image-ref: ghcr.io/${{ github.repository }}:${{ github.sha }}
+          image-ref: ghcr.io/${{ github.repository }}:${{ env.COMMIT_SHA }}
           format: table
           severity: CRITICAL
           exit-code: "1"
 
       - name: Deploy with Compose
         env:
-          IMAGE_TAG: ${{ github.sha }}
+          IMAGE_TAG: ${{ env.COMMIT_SHA }}
           THERMOSTAT_API_TOKEN: ${{ secrets.THERMOSTAT_API_TOKEN || 'dev-token' }}
         run: |
           # Use the exact image that was scanned and pushed instead of
           # rebuilding it during `compose up`.
-          docker pull "ghcr.io/${GITHUB_REPOSITORY}:${GITHUB_SHA}"
-          docker tag "ghcr.io/${GITHUB_REPOSITORY}:${GITHUB_SHA}" \
+          docker pull "ghcr.io/${GITHUB_REPOSITORY}:${COMMIT_SHA}"
+          docker tag "ghcr.io/${GITHUB_REPOSITORY}:${COMMIT_SHA}" \
             "digital-thread-validator:${IMAGE_TAG}"
           docker compose -f infra/docker-compose.staging.yml up -d --no-build --remove-orphans
 
@@ -111,7 +121,7 @@ jobs:
       - name: Update digital thread with deployment
         env:
           DEPLOY_ENVIRONMENT: staging
-          DEPLOY_IMAGE_TAG: ${{ github.sha }}
+          DEPLOY_IMAGE_TAG: ${{ env.COMMIT_SHA }}
         run: mbse thread update
 
       - name: Upload digital thread
