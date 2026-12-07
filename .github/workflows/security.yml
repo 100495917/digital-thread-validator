@@ -12,6 +12,10 @@ on:
       - "pipeline/**"
       - "infra/**"
       - ".github/workflows/**"
+      - "tests/**"
+      - "scripts/**"
+      - "pyproject.toml"
+      - "conftest.py"
 
 permissions:
   contents: read

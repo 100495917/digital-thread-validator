@@ -317,7 +317,9 @@ traced artifact skip `CC-002`.
 ## CI pipeline and required checks
 
 `.github/workflows/ci.yml` runs on pushes and pull requests that touch
-requirements, models, source, tests, the pipeline, infrastructure, or workflows.
+requirements, models, source, tests, the pipeline, infrastructure, workflows,
+scripts, or the project configuration (`pyproject.toml`, `conftest.py`,
+`Makefile`), following ADR-022.
 Its jobs form a directed acyclic graph:
 
 ```mermaid

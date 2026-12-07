@@ -17,7 +17,5 @@ adr_refs:
 evidence:
   - pipeline/tests/test_trace.py
   - .github/workflows/pages.yml
-compliance: partial
-change: >-
-  La matriz se genera al publicar la web y las versiones, pero no en el CI. Añadir «mbse trace
-  rtm» al job de informe del CI, que se ejecuta siempre.
+  - .github/workflows/ci.yml
+compliance: met

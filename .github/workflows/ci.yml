@@ -10,6 +10,10 @@ on:
       - "pipeline/**"
       - "infra/**"
       - ".github/workflows/**"
+      - "scripts/**"
+      - "pyproject.toml"
+      - "conftest.py"
+      - "Makefile"
   pull_request:
     paths:
       - "requirements/**"
@@ -19,6 +23,10 @@ on:
       - "pipeline/**"
       - "infra/**"
       - ".github/workflows/**"
+      - "scripts/**"
+      - "pyproject.toml"
+      - "conftest.py"
+      - "Makefile"
 
 permissions:
   contents: read
@@ -332,6 +340,9 @@ jobs:
         with:
           name: generated-artifacts
           path: .
+
+      - name: Build requirements traceability matrix
+        run: mbse trace rtm
 
       - name: Build aggregate report
         run: |

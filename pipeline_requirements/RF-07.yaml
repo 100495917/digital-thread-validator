@@ -17,7 +17,4 @@ adr_refs:
   - ADR-022
 evidence:
   - .github/workflows/ci.yml
-compliance: partial
-change: >-
-  El CI no se lanza si solo cambian scripts/, pyproject.toml, conftest.py o el Makefile. Ampliar
-  los filtros de ruta (ADR-022).
+compliance: met
