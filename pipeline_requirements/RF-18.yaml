@@ -1,0 +1,21 @@
+id: RF-18
+title: "Línea base de una versión"
+text: >-
+  Cuando se cree una etiqueta de versión, el pipeline deberá congelar una línea base de los
+  artefactos bajo control de configuración.
+description: >-
+  Etiqueta de versión: etiqueta de Git con formato v<mayor>.<menor>.<parche>. La línea base guarda
+  la huella SHA-256 de cada artefacto, la matriz de trazabilidad y el hilo digital.
+module: CFG
+type: functional
+verification:
+  method: T
+  criterion: >-
+    Congelar dos veces sin cambios produce ficheros idénticos; cambiar un requisito cambia su
+    huella.
+adr_refs:
+  - ADR-002
+evidence:
+  - pipeline/tests/test_baseline.py
+  - .github/workflows/release.yml
+compliance: met

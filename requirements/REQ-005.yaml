@@ -8,6 +8,6 @@ verification: test
 status: approved
 rationale: "Shutting the heater off above 30 °C bounds the risk of unsafe overheating."
 spec_refs:
-- SPEC-001
+  - SPEC-001
 adr_refs:
-- ADR-008
+  - ADR-008

@@ -1,0 +1,26 @@
+id: RF-16
+title: "Análisis de seguridad"
+text: >-
+  Cuando cambie un artefacto bajo control de configuración, el pipeline deberá analizar el
+  repositorio en busca de riesgos de seguridad.
+description: >-
+  Riesgos de seguridad: secretos expuestos y vulnerabilidades en el código, las dependencias, la
+  imagen desplegable y la infraestructura como código.
+module: SEG
+type: functional
+verification:
+  method: T
+  criterion: >-
+    Un fichero con una clave de AWS de prueba genera un hallazgo de secreto.
+adr_refs:
+  - ADR-006
+  - ADR-010
+  - ADR-018
+  - ADR-022
+evidence:
+  - pipeline/tests/test_security.py
+  - .github/workflows/security.yml
+compliance: partial
+change: >-
+  En push a main el análisis no se lanza si solo cambian scripts/, tests/, pyproject.toml o
+  conftest.py. Ampliar los filtros de ruta (ADR-022).

@@ -1,0 +1,19 @@
+id: RF-23
+title: "Indicación de la regla incumplida"
+text: >-
+  Cuando el pipeline detecte el incumplimiento de una regla de redacción, el pipeline deberá
+  indicar el requisito afectado y la regla incumplida.
+description: >-
+  Cada aviso tiene el formato «fichero: regla severidad: mensaje».
+module: VAL
+type: functional
+verification:
+  method: T
+  criterion: >-
+    Un requisito con un término ambiguo produce un aviso que cita su fichero y la regla RQ-003.
+adr_refs:
+  - ADR-005
+evidence:
+  - pipeline/tests/test_validate_reqs.py
+  - pipeline/tests/test_cli.py
+compliance: met

@@ -1,0 +1,20 @@
+id: RF-17
+title: "Bloqueo por riesgo de seguridad"
+text: >-
+  Si el análisis de seguridad detecta un riesgo bloqueante, entonces el pipeline deberá marcar la
+  ejecución como fallida.
+description: >-
+  Riesgo bloqueante: cualquier secreto, cualquier dependencia vulnerable, un hallazgo alto o
+  crítico en el código o la infraestructura, o uno crítico en la imagen.
+module: SEG
+type: functional
+verification:
+  method: T
+  criterion: >-
+    Con un secreto en el repositorio la comprobación termina con error; sin riesgos bloqueantes,
+    termina bien.
+adr_refs:
+  - ADR-018
+evidence:
+  - pipeline/tests/test_security.py
+compliance: met

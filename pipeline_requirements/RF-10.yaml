@@ -1,0 +1,20 @@
+id: RF-10
+title: "Identificación de artefactos afectados"
+text: >-
+  Cuando se proponga un cambio, el pipeline deberá identificar los artefactos afectados por el
+  cambio propuesto.
+description: >-
+  Cambio propuesto: diferencia entre dos revisiones del repositorio. Artefacto afectado: artefacto
+  alcanzable en el hilo digital desde los ficheros modificados.
+module: IMP
+type: functional
+verification:
+  method: T
+  criterion: >-
+    Al cambiar REQ-003, el informe incluye su bloque, su código y sus pruebas.
+adr_refs:
+  - ADR-001
+  - ADR-017
+evidence:
+  - pipeline/tests/test_impact.py
+compliance: met

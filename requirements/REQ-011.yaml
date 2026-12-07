@@ -11,6 +11,6 @@ rationale: >-
   requests cannot alter heating behaviour.
 parent: REQ-010
 spec_refs:
-- SPEC-001
+  - SPEC-001
 adr_refs:
-- ADR-008
+  - ADR-008

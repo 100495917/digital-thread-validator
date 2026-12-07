@@ -1,0 +1,23 @@
+id: RNF-02
+title: "Ciclo completo con un único comando"
+text: >-
+  El pipeline deberá completar el ciclo completo del sistema en una máquina nueva mediante un
+  único comando.
+description: >-
+  Ciclo completo: construir, probar, documentar, desplegar y ejecutar el sistema hasta superar las
+  pruebas de humo.
+module: TRV
+type: non_functional
+verification:
+  method: D
+  criterion: >-
+    En una máquina nueva, make all termina sin errores y la API supera las pruebas de humo.
+adr_refs:
+  - ADR-008
+  - ADR-019
+evidence:
+  - scripts/evaluator.sh
+  - Makefile
+compliance: not_demonstrated
+change: >-
+  Ejecutar make all con Docker funcionando y guardar la salida como evidencia.

@@ -1,0 +1,17 @@
+id: RF-19
+title: "Comparación de líneas base"
+text: >-
+  A petición del usuario, el pipeline deberá informar de las diferencias entre dos líneas base.
+description: >-
+  Artefactos, filas de la matriz y nodos del hilo añadidos, eliminados y modificados.
+module: CFG
+type: functional
+verification:
+  method: T
+  criterion: >-
+    Entre las versiones v1.0.0 y v1.1.0 de la demo, el informe muestra REQ-003 como modificado.
+adr_refs:
+  - ADR-002
+evidence:
+  - pipeline/tests/test_baseline.py
+compliance: met

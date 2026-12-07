@@ -1,0 +1,19 @@
+id: RF-02
+title: "Reglas de redacción de requisitos"
+text: >-
+  Cuando cambie un requisito que incumpla una regla de redacción, el pipeline deberá marcar la
+  ejecución como fallida.
+description: >-
+  Reglas RQ-001 a RQ-009: identificador, una sola obligación, términos ambiguos, unidades,
+  longitud y referencias.
+module: VAL
+type: functional
+verification:
+  method: T
+  criterion: >-
+    Un requisito con dos «shall» hace fallar la ejecución.
+adr_refs:
+  - ADR-005
+evidence:
+  - pipeline/tests/test_validate_reqs.py
+compliance: met

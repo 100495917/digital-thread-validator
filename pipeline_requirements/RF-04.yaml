@@ -1,0 +1,18 @@
+id: RF-04
+title: "Traza completa de cada requisito"
+text: >-
+  En cada ejecución, el pipeline deberá obtener la traza completa de cada requisito aprobado.
+description: >-
+  Traza completa: enlaces de un requisito con al menos un elemento del modelo, un módulo de código
+  y una prueba.
+module: TRZ
+type: functional
+verification:
+  method: T
+  criterion: >-
+    Para REQ-003 se obtienen su bloque del modelo, su módulo de código y al menos una prueba.
+adr_refs:
+  - ADR-015
+evidence:
+  - pipeline/tests/test_trace.py
+compliance: met

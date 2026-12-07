@@ -1,0 +1,21 @@
+id: RF-12
+title: "Impacto publicado en la propuesta de cambio"
+text: >-
+  Cuando cambie una propuesta de cambio, el pipeline deberá publicar el análisis de impacto en esa
+  propuesta de cambio.
+description: >-
+  Propuesta de cambio: solicitud de incorporar un cambio a la rama principal (en GitHub, un pull
+  request). Cambia cuando se abre o se actualiza.
+module: IMP
+type: functional
+verification:
+  method: D
+  criterion: >-
+    Al abrir un pull request aparece un comentario con el análisis de impacto.
+adr_refs:
+  - ADR-017
+evidence:
+  - .github/workflows/pr-impact.yml
+compliance: not_demonstrated
+change: >-
+  Abrir un pull request de prueba y guardar una captura del comentario de impacto.

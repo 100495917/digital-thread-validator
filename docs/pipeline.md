@@ -558,6 +558,36 @@ the `digital_thread/` directory as a workflow artifact, and publishes it to the
 orphan `digital-thread` branch with a bot commit and a force push. The branch is
 the durable, inspectable history channel; the artifact is the per-run copy.
 
+## Pipeline requirements and ADR cross-check
+
+The pipeline's own requirements live in `pipeline_requirements/`, one YAML file
+per requirement (`RF-nn` functional, `RNF-nn` non-functional), validated by
+`models/schema/pipeline_requirement.schema.json`. Each file records the
+requirement text, its module, the verification method and criterion, the ADRs
+it relies on (`adr_refs`), the evidence that verifies it, and its compliance
+(`met`, `partial`, `not_met`, or `not_demonstrated`, with the pending `change`).
+
+Every ADR in `docs/decisions.md` ends with a `Related requirements:` line, so
+the links can be checked in both directions:
+
+```bash
+mbse validate pipeline           # also part of `mbse validate all`
+mbse generate pipeline-reqs      # docs/generated/pipeline_requirements.md
+```
+
+| Rule | Check |
+|---|---|
+| `PRQ-001` | The file conforms to the pipeline requirement schema |
+| `PRQ-002` | The ID matches `RF-nn`/`RNF-nn`, the file name, and is unique |
+| `PRQ-003` | Every cited ADR exists in `docs/decisions.md` |
+| `PRQ-004` | Every cited ADR lists the requirement back |
+| `PRQ-005` | Every requirement an ADR lists exists and cites that ADR |
+| `PRQ-006` | Every evidence path exists |
+| `PRQ-007` | Warning: an ADR without a `Related requirements:` line |
+| `PRQ-008` | Warning: a requirement that is not met or not yet demonstrated |
+
+Errors fail the run; warnings keep pending work visible without blocking it.
+
 ## Make targets
 
 ```bash

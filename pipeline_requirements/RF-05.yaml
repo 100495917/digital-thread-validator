@@ -1,0 +1,18 @@
+id: RF-05
+title: "Aviso de traza incompleta"
+text: >-
+  Si un requisito aprobado tiene la traza incompleta, entonces el pipeline deberá notificar el
+  identificador del requisito y el enlace que falta.
+description: >-
+  Detecta los huecos de trazabilidad antes de la entrega.
+module: TRZ
+type: functional
+verification:
+  method: T
+  criterion: >-
+    Al quitar la etiqueta de prueba de un requisito, se notifica ese requisito como «sin prueba».
+adr_refs:
+  - ADR-015
+evidence:
+  - pipeline/tests/test_trace.py
+compliance: met

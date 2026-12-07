@@ -1,0 +1,19 @@
+id: RF-01
+title: "Validación del esquema de requisitos"
+text: >-
+  Cuando cambie un requisito, el pipeline deberá marcar la ejecución como fallida si el requisito
+  no es conforme al esquema de requisitos.
+description: >-
+  Un requisito es conforme si tiene todos los campos obligatorios con valores permitidos.
+module: VAL
+type: functional
+verification:
+  method: T
+  criterion: >-
+    Un requisito sin método de verificación hace fallar la ejecución; completo, la supera.
+adr_refs:
+  - ADR-005
+evidence:
+  - pipeline/tests/test_validate_schema.py
+  - .github/workflows/ci.yml
+compliance: met

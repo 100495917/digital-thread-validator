@@ -1,0 +1,19 @@
+id: RF-03
+title: "Validación del modelo del sistema"
+text: >-
+  Cuando cambie el modelo del sistema, el pipeline deberá marcar la ejecución como fallida si el
+  modelo no es válido.
+description: >-
+  El modelo es válido si es conforme a su esquema y todos los elementos, interfaces, relaciones y
+  requisitos que cita existen.
+module: VAL
+type: functional
+verification:
+  method: T
+  criterion: >-
+    Un bloque que satisface un requisito inexistente hace fallar la validación.
+adr_refs:
+  - ADR-005
+evidence:
+  - pipeline/tests/test_validate_model.py
+compliance: met

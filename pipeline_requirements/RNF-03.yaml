@@ -1,0 +1,19 @@
+id: RNF-03
+title: "Comprobaciones no ejecutadas"
+text: >-
+  Si una comprobación no puede ejecutarse, entonces el pipeline deberá informar de esa
+  comprobación como no ejecutada.
+description: >-
+  Una comprobación no ejecutada nunca se informa como superada.
+module: TRV
+type: non_functional
+verification:
+  method: T
+  criterion: >-
+    Sin un escáner instalado, el informe lo marca como unavailable y no como passed.
+adr_refs:
+  - ADR-004
+  - ADR-010
+evidence:
+  - pipeline/tests/test_security.py
+compliance: met
