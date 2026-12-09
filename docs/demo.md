@@ -71,10 +71,12 @@ with the repository contents. The important lines and assertions are stable.
 
 ### 1. Isolated baseline
 
-The script copies everything except `.git`, `.venv`, `build`, `site`, `docs`,
-`reports`, caches, bytecode, and egg metadata. It removes the copied
-`digital_thread/` history so the baseline thread is generated locally, then
-runs `git init`, configures a local author, and makes the initial commit.
+The script copies everything except `.git`, `.venv`, `build`, `site`, generated
+documentation, `reports`, caches, bytecode, and egg metadata. It also copies
+the source catalogs `docs/decisions.md` and `docs/specs.md`, which requirement
+validation needs. It removes the copied `digital_thread/` history so the
+baseline thread is generated locally, then runs `git init`, configures a local
+author, and makes the initial commit.
 
 ### 2. Freeze baseline `v1.0.0`
 
