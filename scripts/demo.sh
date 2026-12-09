@@ -103,6 +103,11 @@ tar -C "$REPO_ROOT" \
     --exclude='*.pyc' \
     --exclude='*.egg-info' \
     -cf - . | tar -C "$PROJECT_DIR" -xf -
+# Requirement validation needs these source catalogs; generated documentation
+# and the rest of the docs tree stay excluded from the temporary baseline.
+mkdir -p "$PROJECT_DIR/docs"
+cp "$REPO_ROOT/docs/decisions.md" "$PROJECT_DIR/docs/decisions.md"
+cp "$REPO_ROOT/docs/specs.md" "$PROJECT_DIR/docs/specs.md"
 cd "$PROJECT_DIR"
 # Start from a clean thread history so the baseline is generated locally.
 rm -rf digital_thread
